@@ -11,44 +11,34 @@ riptac-discovery-pipeline/
 ├── RIPTAC_Manuscript.md                          # Complete manuscript draft (with Mermaid pipeline diagram, Tables 1–5, & verified refs)
 ├── notebooks/
 │   └── RIPTAC_Discovery_Pipeline_Fixed.ipynb     # Bug-free, fully automated Colab notebook (5 CPTAC cohorts + Figures 2 & 3)
+├── scripts/
+│   └── run_p2_upgrades.py                        # P2 unbiased Pharos (1.47M pairs), neg controls, permutation null & PDB/OT
 ├── figures/
 │   ├── Figure2_RIPTAC_Validation_BRCA.{png,pdf}
 │   ├── Figure2_RIPTAC_Validation_UCEC.{png,pdf}
 │   ├── Figure3_RIPTAC_PanCancer_Discovery.{png,pdf}
-│   └── Figure4_RIPTAC_P1_Upgrades.{png,pdf}
+│   ├── Figure4_RIPTAC_P1_Upgrades.{png,pdf}
+│   └── Figure5_RIPTAC_P2_Unbiased_PRAD_Struct.{png,pdf}
 └── results/
     ├── Top100_RIPTAC_{BRCA,UCEC,CCRCC,PDAC,LUAD}.csv
     ├── PanCancer_Consensus_Top15.csv
     ├── riptac_results_summary.json
-    ├── P1_benchmark_audit.csv
-    ├── P1_benchmark_comparison.csv
-    ├── P1_RRA_Baseline_Top15.csv
-    ├── P1_RRA_SafeTP_PaxDb_Top15.csv
-    ├── P1_RRA_SafeTP_Hybrid_Top15.csv
-    └── riptac_p1_summary.json
+    ├── P1_*.csv / riptac_p1_summary.json
+    ├── P2_Unbiased_RRA_SafeTP_Top15.csv
+    ├── P2_structural_readiness.csv
+    └── riptac_p2_summary.json
 ```
 
 ![Pan-Cancer Benchmark & Discovery](figures/Figure3_RIPTAC_PanCancer_Discovery.png)
 
-## Key Results Summary (V2 — Includes P1 Peer-Review Upgrades)
+## Key Results Summary (V3 — Includes P1 & P2 Unbiased Proteome-Wide Upgrades)
 
-All metrics were computed directly in Google Colab across harmonized UniProtKB/Swiss-Prot reviewed human proteins (`20,429` reviewed entries; `17,469` PaxDb 5.0 abundances; `13,218` HPA subcellular; `12,957` HPA normal-tissue IHC; `17,332` DepMap 22Q2 genes; `556/696` ChEMBL targets cached / `171` liganded).
+- **V1/P1 Targeted Benchmark (556/696 ChEMBL targets, 25,893 pairs):** PaxDb absolute stoichiometry outperformed CPTAC relative TMT ratios in **5/5 cohorts** (ΔAUROC **+0.024 to +0.268**); adding **`Safe-TP (1 − S_ess(TP))`** achieved **`BH-FDR < 0.05` in 5/5 cohorts** (`Hybrid + Safe-TP` AUROC: BRCA `0.929`, UCEC `0.903`, CCRCC `0.909`, PDAC `0.973`, LUAD `0.977`).
+- **P2 Unbiased Proteome-Wide Discovery (2,691 Pharos `Tclin`/`Tchem` targets, 1,470,630 pairs):** **5/5 cohorts** passed **1,000× empirical permutation testing (`p < 0.05`)** (`Safe-TP` AUROC: BRCA `0.744`, *p*=0.027; UCEC `0.751`, *p*=0.048; CCRCC `0.879`, *p*=0.026; PDAC `0.993`, *p*=0.007; LUAD `0.999`, *p*=0.004; **0.899–1.000** vs. curated secreted/compartment-incompatible negative controls).
+- **Top Unbiased Safe-TP RRA Pairs (5/5 CPTAC):** Uncovered **`NNMT`** (**`NNMT–KIF11`**, mean rank **0.012%**; **`NNMT–POLD1`**, 0.025%; **`NNMT–AURKA`**, 0.030%; **`NNMT–CDK9`**, 0.041%) alongside **`SFN`** (**`SFN–PLK1`**, 0.034%; **`SFN–CHEK1`**, 0.035%; **`SFN–WEE1`**, 0.038%; **`SFN–KIF11`**, 0.042%) and **`CASP3–KIF11`** (0.036%).
+- **Stage-2 Structural Readiness:** **18/18** audited benchmark and top consensus proteins have both **AlphaFold DB** models and **experimental ligand-bound PDB co-crystal structures** (`BRD4`: 611/645; `SFN`: 561/575; `ER`: 496/500; `AURKA`: 199/202; `CHEK1`: 168/168; `NNMT`: 29/33).
 
-| Cohort (*n*_pos) | CPTAC Ratio | PaxDb | **PaxDb + Safe-TP** | Hybrid (Pax+FC) | **Hybrid + Safe-TP** | `log₂FC` only | `S_ess` only | `S_lig` only | **BH-FDR (*q*, Hyb+Safe)** |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **BRCA** (3) | 0.5846 | 0.7332 | **0.9203** | 0.7544 | **0.9287** | 0.6716 | 0.3694 | 0.7485 | **0.0116** |
-| **UCEC** (3) | 0.4700 | 0.7059 | **0.9135** | 0.6755 | **0.9031** | 0.1022 | 0.3694 | 0.7458 | **0.0116** |
-| **CCRCC** (3) | 0.6373 | 0.7166 | **0.9151** | 0.7142 | **0.9085** | 0.4044 | 0.3249 | 0.7491 | **0.0116** |
-| **PDAC** (1) | 0.9160 | 0.9399 | **0.9825** | 0.9358 | **0.9729** | 0.6964 | 0.8221 | 0.3861 | **0.0478** |
-| **LUAD** (1) | 0.7039 | 0.9717 | **0.9897** | 0.9493 | **0.9771** | 0.6184 | 0.8223 | 0.3808 | **0.0478** |
-
-- **Stoichiometric Gating:** PaxDb 5.0 absolute protein abundance (`log2(ppm + 1)`) outperformed CPTAC relative TMT ratios in **5/5 cohorts** (ΔAUROC **+0.024 to +0.268**).
-- **TP Non-Essentiality (`1 − S_ess(TP)`):** Boosted AUROC to **0.903–0.990**, achieving **BH-FDR < 0.05 in 5/5 cohorts** and outperforming all single-feature baselines.
-- **Exact Filter Audit:** `ER–BRD4` failed solely on HPA subcellular reliability (`ER` not `Enhanced`/`Supported`); `AR–CBP` failed solely on `CREBBP` paralog buffering (`S_ess = 0.050–0.065`).
-- **Safe-TP RRA Consensus (5/5 cohorts, `Chronos_pan > −0.5`):** Purged toxic `CDK1`/`TOP2A` scaffolds and elevated the non-essential **`SFN` (14-3-3σ)** axis (`Chronos_pan = −0.110`, `vital_ihc_max = 0.0`): **`SFN–PLK1`** (mean rank **0.28%**), **`SFN–CHEK1`** (`0.33%`), **`SFN–WEE1`** (`0.37%`), **`SFN–KIF11`** (`0.44%`), **`SFN–BRD4`** (`1.03%`).
-- **Honest Joint Sensitivity (200× MC):** Weights-only full *ρ* = **0.9993** (Top-10% *ρ* = **0.922**); joint weights + 5 gate hyperparameters full *ρ* = **0.991–0.992** (**Top-10% *ρ* = 0.760–0.767**, AUROC **0.732 ± 0.018 / 0.702 ± 0.015**).
-
-![P1 Peer-Review Upgrades: Safe-TP, Hybrid Stoichiometry, RRA & Joint Sensitivity](figures/Figure4_RIPTAC_P1_Upgrades.png)
+![P2 Unbiased Proteome-Wide Discovery, Permutation Significance & Structural Readiness](figures/Figure5_RIPTAC_P2_Unbiased_PRAD_Struct.png)
 
 ## Quick Start (Google Colab)
 

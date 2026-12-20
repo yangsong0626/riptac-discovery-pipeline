@@ -14,31 +14,41 @@ riptac-discovery-pipeline/
 ├── figures/
 │   ├── Figure2_RIPTAC_Validation_BRCA.{png,pdf}
 │   ├── Figure2_RIPTAC_Validation_UCEC.{png,pdf}
-│   └── Figure3_RIPTAC_PanCancer_Discovery.{png,pdf}
+│   ├── Figure3_RIPTAC_PanCancer_Discovery.{png,pdf}
+│   └── Figure4_RIPTAC_P1_Upgrades.{png,pdf}
 └── results/
     ├── Top100_RIPTAC_{BRCA,UCEC,CCRCC,PDAC,LUAD}.csv
     ├── PanCancer_Consensus_Top15.csv
-    └── riptac_results_summary.json
+    ├── riptac_results_summary.json
+    ├── P1_benchmark_audit.csv
+    ├── P1_benchmark_comparison.csv
+    ├── P1_RRA_Baseline_Top15.csv
+    ├── P1_RRA_SafeTP_PaxDb_Top15.csv
+    ├── P1_RRA_SafeTP_Hybrid_Top15.csv
+    └── riptac_p1_summary.json
 ```
 
 ![Pan-Cancer Benchmark & Discovery](figures/Figure3_RIPTAC_PanCancer_Discovery.png)
 
-## Key Results Summary
+## Key Results Summary (V2 — Includes P1 Peer-Review Upgrades)
 
-All metrics were computed directly in Google Colab across harmonized UniProtKB/Swiss-Prot reviewed human proteins (`20,429` reviewed entries; `17,469` PaxDb 5.0 abundances; `13,218` HPA subcellular; `12,957` HPA normal-tissue IHC; `17,332` DepMap 22Q2 genes; `556` ChEMBL targets screened / `171` liganded).
+All metrics were computed directly in Google Colab across harmonized UniProtKB/Swiss-Prot reviewed human proteins (`20,429` reviewed entries; `17,469` PaxDb 5.0 abundances; `13,218` HPA subcellular; `12,957` HPA normal-tissue IHC; `17,332` DepMap 22Q2 genes; `556/696` ChEMBL targets cached / `171` liganded).
 
-| Cohort (T / N) | Harmonized Proteins | Evaluated Pairs (`TP × EP`) | `n_pos` | **AUROC (PaxDb)** | AUROC (CPTAC Ratio) | ΔAUROC | EF₅% (PaxDb) | EF₁₀% (PaxDb) | Mann–Whitney *p* |
+| Cohort (*n*_pos) | CPTAC Ratio | PaxDb | **PaxDb + Safe-TP** | Hybrid (Pax+FC) | **Hybrid + Safe-TP** | `log₂FC` only | `S_ess` only | `S_lig` only | **BH-FDR (*q*, Hyb+Safe)** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **BRCA** (118 / 18) | 8,598 | 5,165 (`87 × 60`) | 3 | **0.7332** | 0.5846 | +0.149 | **6.65×** | 3.33× | 0.0774 |
-| **UCEC** (95 / 49) | 10,609 | 5,343 (`90 × 60`) | 3 | **0.7059** | 0.4700 | +0.236 | 0.00× | 3.33× | 0.1045 |
-| **CCRCC** (110 / 84) | 10,797 | 5,401 (`91 × 60`) | 3 | **0.7166** | 0.6373 | +0.079 | 0.00× | 3.33× | 0.0933 |
-| **PDAC** (140 / 75) | 11,243 | 5,311 (`91 × 59`) | 1 | **0.9399** | 0.9160 | +0.024 | 0.00× | **9.98×** | 0.0605 |
-| **LUAD** (110 / 101) | 9,953 | 4,673 (`80 × 59`) | 1 | **0.9717** | 0.7039 | +0.268 | **19.97×** | **9.99×** | **0.0476** |
+| **BRCA** (3) | 0.5846 | 0.7332 | **0.9203** | 0.7544 | **0.9287** | 0.6716 | 0.3694 | 0.7485 | **0.0116** |
+| **UCEC** (3) | 0.4700 | 0.7059 | **0.9135** | 0.6755 | **0.9031** | 0.1022 | 0.3694 | 0.7458 | **0.0116** |
+| **CCRCC** (3) | 0.6373 | 0.7166 | **0.9151** | 0.7142 | **0.9085** | 0.4044 | 0.3249 | 0.7491 | **0.0116** |
+| **PDAC** (1) | 0.9160 | 0.9399 | **0.9825** | 0.9358 | **0.9729** | 0.6964 | 0.8221 | 0.3861 | **0.0478** |
+| **LUAD** (1) | 0.7039 | 0.9717 | **0.9897** | 0.9493 | **0.9771** | 0.6184 | 0.8223 | 0.3808 | **0.0478** |
 
-- **Stoichiometric Gating:** PaxDb 5.0 absolute protein abundance (`log2(ppm + 1)`) outperformed CPTAC relative TMT ratios in **5/5 cohorts**.
-- **Gate Ablation (UCEC):** Full Model (`0.706`) → No `G_loc` (`0.580`) → No `G_stoich` (`0.524`) → No Gates (`0.394`).
-- **Weight Sensitivity (100× ±0.15 Monte Carlo):** Mean Spearman *ρ* = **0.9992** across both BRCA and UCEC (`TP53–PLK1` Top-5% retention in BRCA = **97.0%**).
-- **Pan-Cancer Consensus Novel Pairs (5/5 cohorts):** Led by `SFN–PLK1` (mean `0.746`), `SFN–CHEK1` (`0.745`), `SFN–WEE1` (`0.743`), `SFN–KIF11` (`0.740`), `CDK1–PLK1` (`0.730`), and `TOP2A–WEE1` (`0.721`).
+- **Stoichiometric Gating:** PaxDb 5.0 absolute protein abundance (`log2(ppm + 1)`) outperformed CPTAC relative TMT ratios in **5/5 cohorts** (ΔAUROC **+0.024 to +0.268**).
+- **TP Non-Essentiality (`1 − S_ess(TP)`):** Boosted AUROC to **0.903–0.990**, achieving **BH-FDR < 0.05 in 5/5 cohorts** and outperforming all single-feature baselines.
+- **Exact Filter Audit:** `ER–BRD4` failed solely on HPA subcellular reliability (`ER` not `Enhanced`/`Supported`); `AR–CBP` failed solely on `CREBBP` paralog buffering (`S_ess = 0.050–0.065`).
+- **Safe-TP RRA Consensus (5/5 cohorts, `Chronos_pan > −0.5`):** Purged toxic `CDK1`/`TOP2A` scaffolds and elevated the non-essential **`SFN` (14-3-3σ)** axis (`Chronos_pan = −0.110`, `vital_ihc_max = 0.0`): **`SFN–PLK1`** (mean rank **0.28%**), **`SFN–CHEK1`** (`0.33%`), **`SFN–WEE1`** (`0.37%`), **`SFN–KIF11`** (`0.44%`), **`SFN–BRD4`** (`1.03%`).
+- **Honest Joint Sensitivity (200× MC):** Weights-only full *ρ* = **0.9993** (Top-10% *ρ* = **0.922**); joint weights + 5 gate hyperparameters full *ρ* = **0.991–0.992** (**Top-10% *ρ* = 0.760–0.767**, AUROC **0.732 ± 0.018 / 0.702 ± 0.015**).
+
+![P1 Peer-Review Upgrades: Safe-TP, Hybrid Stoichiometry, RRA & Joint Sensitivity](figures/Figure4_RIPTAC_P1_Upgrades.png)
 
 ## Quick Start (Google Colab)
 

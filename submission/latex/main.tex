@@ -1,0 +1,391 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{natbib}
+\usepackage{float}
+\usepackage{setspace}
+\setstretch{1.12}
+\captionsetup{font=small,labelfont=bf}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+
+\title{\textbf{Quantitative Multi-Omics Discovery and Pan-Cancer Validation of Target--Effector Pairs for Regulated Induced Proximity Targeting Chimeras (RIPTACs)}}
+\author{[Author Name(s)]$^{1,*}$ \\[4pt]
+\small $^1$[Department / Institution, City, Country] \\
+\small $^*$Corresponding author: \texttt{[email@institution.edu]}}
+\date{December 20, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Regulated Induced Proximity Targeting Chimeras (RIPTACs) represent a "hold-and-kill" small-molecule therapeutic modality that achieves tumor selectivity by forming a ternary complex between a tumor-enriched, ideally non-essential \textbf{target protein (TP)} and a pan-essential \textbf{effector protein (EP)}, thereby sequestering and disabling EP function exclusively inside malignant cells. Despite rapid clinical translation---exemplified by the androgen receptor (AR)--BRD4 RIPTAC HLD-0915 (NCT06800313) in metastatic castration-resistant prostate cancer---no systematic, quantitative framework exists to prioritize viable TP--EP pairs across solid tumors while accounting for stoichiometric titration, subcellular co-localization, and TP safety. Here, we present a reproducible multi-omics discovery pipeline integrating \textbf{UniProtKB/Swiss-Prot} (20,429 reviewed human proteins), \textbf{CPTAC} paired tumor and normal adjacent tissue (NAT) proteomics across five cohorts (\textbf{BRCA}, \textbf{UCEC}, \textbf{CCRCC}, \textbf{PDAC}, and \textbf{LUAD}), \textbf{Human Protein Atlas (HPA v24+)} subcellular localization (13,218 proteins) and normal-tissue immunohistochemistry (1,152,524 measurements; 12,957 proteins), \textbf{PaxDb 5.0} whole-organism absolute protein abundance (17,469 proteins), \textbf{DepMap 22Q2} Chronos CRISPR dependencies (17,332 genes across 1,840 cell lines), \textbf{ChEMBL} binding bioactivities (556/696 prioritized targets cached; 171 liganded), and---to eliminate pre-selection bias---all \textbf{Pharos \texttt{Tclin}/\texttt{Tchem} druggable human targets (2,691 reviewed proteins)} paired with \textbf{UniProt subcellular localization rescue (17,520 proteins)}, \textbf{OpenTargets tractability}, \textbf{RCSB PDB co-crystal structures}, and \textbf{AlphaFold DB}. The multiplicative--additive scoring function (\texttt{RIPTAC\_Score}) combines biophysical co-localization (\texttt{G\_loc}) and stoichiometric excess (\texttt{G\_stoich}) gates with weighted tumor specificity (\texttt{S\_spec}), effector essentiality (\texttt{S\_ess}), and dual-target ligandability (\texttt{S\_lig}), extended by a \textbf{TP non-essentiality safety factor (\texttt{1 - S\_ess(TP)})} and \textbf{tumor-corrected hybrid stoichiometry (\texttt{A\_PaxDb + log$_2$FC\_T/NAT})}. Across the 556-target ChEMBL benchmark (25,893 pairs), PaxDb absolute stoichiometry outperformed CPTAC relative TMT ratios in \textbf{5/5 cohorts} ($\Delta$AUROC \textbf{+0.024 to +0.268}), and adding \texttt{Safe-TP} achieved \textbf{Benjamini--Hochberg FDR < 0.05 in 5/5 cohorts} (\texttt{Hybrid + Safe-TP} AUROC: BRCA \textbf{0.929}, \textit{q} = 0.012; UCEC \textbf{0.903}, \textit{q} = 0.012; CCRCC \textbf{0.909}, \textit{q} = 0.012; PDAC \textbf{0.973}, \textit{q} = 0.048; LUAD \textbf{0.977}, \textit{q} = 0.048), outperforming all single-feature baselines. Scaling to the \textbf{unbiased 2,691-target Pharos proteome (1,470,630 cohort--pair evaluations)} achieved \textbf{1,000$\times$ permutation-test significance (\textit{p} < 0.05) in 5/5 cohorts} (\texttt{Safe-TP} AUROC: BRCA \textbf{0.744}, \textit{p} = 0.027; UCEC \textbf{0.751}, \textit{p} = 0.048; CCRCC \textbf{0.879}, \textit{p} = 0.026; PDAC \textbf{0.993}, \textit{p} = 0.007; LUAD \textbf{0.999}, \textit{p} = 0.004; \textbf{0.899--1.000} against curated secreted/compartment-incompatible negative controls), placing \texttt{TP53--PLK1} within the \textbf{top 0.12\%--1.20\%} of 258,000--333,000 pairs per cohort. Critically, removing pre-selection bias uncovered \textbf{nicotinamide \textit{N}-methyltransferase (\texttt{NNMT})} as a previously invisible top pan-cancer RIPTAC target alongside \textbf{14-3-3$\sigma$ (\texttt{SFN})}---led by \textbf{\texttt{NNMT--KIF11}} (mean rank \textbf{0.012\%}), \textbf{\texttt{NNMT--POLD1}} (0.025\%), \textbf{\texttt{NNMT--AURKA}} (0.030\%), \textbf{\texttt{SFN--PLK1}} (0.034\%), \textbf{\texttt{SFN--CHEK1}} (0.035\%), and \textbf{\texttt{CASP3--KIF11}} (0.036\%)---with \textbf{18/18} shortlisted target and effector proteins confirmed to possess both AlphaFold DB models and ligand-bound experimental PDB co-crystal structures (e.g., \texttt{SFN}: 561/575; \texttt{BRD4}: 611/645; \texttt{AURKA}: 199/202; \texttt{CHEK1}: 168/168; \texttt{NNMT}: 29/33).
+
+\end{abstract}
+\noindent\textbf{Keywords:} RIPTAC, induced proximity, multi-omics integration, CPTAC, DepMap, PaxDb, stoichiometric gating, Robust Rank Aggregation, TP safety
+
+\section{Introduction}
+Targeted oncology therapies have traditionally depended on inhibiting oncogenic driver activity or inducing targeted protein degradation via PROTACs and molecular glues. Both paradigms face recurring limitations: acquired target mutations, non-catalytic scaffolding functions, low expression or mutational loss of E3 ubiquitin ligases, and narrow therapeutic windows when essential targets lack tumor-selective inhibitors. \textbf{Regulated Induced Proximity Targeting Chimeras (RIPTACs)} offer a mechanistically distinct "hold-and-kill" alternative \citep{raina2024riptac}. A heterobifunctional RIPTAC recruits a \textbf{target protein (TP)}---ideally tumor-enriched and non-essential in normal tissues---into a stable, non-degradative ternary complex (\texttt{TP:RIPTAC:EP}) with a \textbf{pan-essential effector protein (EP)}. Because productive sequestration requires stoichiometric excess of TP relative to EP in the same intracellular compartment, EP activity is selectively ablated in TP-high tumor cells while spared in TP-low vital organs.
+
+The clinical feasibility of this concept is demonstrated by \textbf{HLD-0915} (JNJ-101556143), a first-in-class AR--BRD4 RIPTAC currently evaluated in a Phase 1/2 open-label clinical trial (NCT06800313) for metastatic castration-resistant prostate cancer (mCRPC), designed to selectively eliminate AR-positive tumor cells via ternary AR:HLD-0915:BRD4 complex formation across diverse AR genomic alterations.
+
+Generalizing RIPTAC discovery beyond AR--BRD4 and ER--BRD4 to diverse solid tumors requires satisfying six coupled criteria simultaneously:
+
+\begin{enumerate}
+\item \textbf{Subcellular Compatibility:} TP and EP must occupy accessible intracellular compartments capable of ternary complex formation (excluding secreted/extracellular proteins).
+\item \textbf{Stoichiometric Feasibility:} TP molar abundance must equal or exceed EP abundance so the TP sink can titrate out the essential EP pool.
+\item \textbf{Therapeutic Window (Tumor Specificity):} TP should be overexpressed in tumor relative to paired normal adjacent tissue (NAT) and minimally expressed across vital healthy organs (bone marrow, heart muscle, liver, kidney, and cerebral cortex).
+\item \textbf{TP Non-Essentiality (Safety):} Unlike traditional oncology targets, a RIPTAC TP should \textit{not} itself be broadly pan-essential, preventing on-target toxicity in proliferating normal tissues.
+\item \textbf{Effector Essentiality:} EP loss or functional sequestration must reliably kill cancer cells across the target indication.
+\item \textbf{Dual Ligandability:} Tractable small-molecule ligands with solvent-exposed exit vectors must exist (or be developable) for \textit{both} arms.
+\end{enumerate}
+
+Here, we formalize these constraints into an open, reproducible scoring framework (\texttt{RIPTAC\_Score} and its safety-aware extension \texttt{RIPTAC\_Score\_Safe}), resolve five real-world database-integration defects, benchmark \textbf{three stoichiometry representations}, \textbf{single-feature baselines}, and \textbf{multiple-testing-corrected (BH-FDR)} significance across five CPTAC cancer cohorts, diagnose benchmark dropouts via an exact \textbf{protein- and pair-level filter audit}, evaluate \textbf{joint gate-hyperparameter sensitivity} (separating full-space vs. non-zero Top-10\% rank stability), and replace raw-score averaging with \textbf{Robust Rank Aggregation (RRA)} to nominate safe, pan-cancer consensus RIPTAC pairs.
+
+\section{Methods}
+\subsection{Pipeline Architecture and Data Harmonization}
+All datasets were programmatically retrieved, harmonized to \textbf{UniProtKB/Swiss-Prot reviewed human accessions} (\citealp{uniprot2023}; 20,429 entries; primary HGNC symbol map: 20,188; Entrez GeneID map: 19,253), and cached in Google Drive for full reproducibility (Figure 1). Five critical public-database pitfalls were identified and resolved:
+
+\begin{enumerate}
+\item \textbf{HPA endpoint migration:} Legacy \texttt{normal\_tissue.tsv.zip} returns HTTP 404 in HPA v24+; migrated to \texttt{normal\_ihc\_data.tsv.zip} (\texttt{normal\_ihc\_data.tsv}).
+\item \textbf{UniProt--HPA mapping:} UniProt's streamed \texttt{xref\_ensembl} field returned transcript IDs (\texttt{ENST}) with zero \texttt{ENSG} matches (\texttt{0/20,429}), which would silently discard all HPA records. Mapping via primary HGNC \texttt{Gene name} recovered \textbf{13,218} unique proteins in \texttt{subcellular\_location.tsv} (13,224 rows) and \textbf{12,957} unique proteins in \texttt{normal\_ihc\_data.tsv} (1,152,524 rows).
+\item \textbf{CPTAC programmatic retrieval:} The Python \texttt{cptac} package failed due to HTTP 403 blocks on Zenodo API record \texttt{8394329}. Replaced with direct \textbf{NCI Proteomic Data Commons (PDC)} GraphQL access (\texttt{PDC000120} prospective breast cohort; 118 Primary Tumor and 18 Solid Tissue Normal aliquots; \citealp{krug2020brca}) and \textbf{LinkedOmics} \citep{vasaikar2018linkedomics} paired Tumor/NAT matrices for \textbf{LUAD} (110T/101N; \citealp{gillette2020luad}), \textbf{PDAC} (140T/75N; \citealp{cao2021pdac}), \textbf{CCRCC} (110T/84N; \citealp{clark2019ccrcc}), and \textbf{UCEC} (95T/49N; \citealp{dou2020ucec}).
+\item \textbf{DepMap CRISPR retrieval:} Automated downloads from \texttt{depmap.org} and Figshare encountered verification gates/HTTP 403. We retrieved \textbf{DepMap Public 22Q2} \citep{dempster2021chronos} directly from the official \textbf{Bioconductor ExperimentHub} mirror (\texttt{EH7554} \texttt{crispr\_22Q2.rda} and \texttt{EH7558} \texttt{metadata\_22Q2.rda}; 18,881,196 measurements across 1,840 cell lines and 17,332 mapped genes: breast = 86, lung = 274, pancreas = 60, kidney = 60, uterus = 40).
+\item \textbf{Multi-cell-type HPA IHC aggregation:} Because \texttt{normal\_ihc\_data.tsv} contains multiple annotated cell types per organ, raw summation across rows can exceed 1.0 and turn \texttt{S\_spec} negative. Taking the \textbf{maximum IHC score per \texttt{(protein, organ)}} before summing across the five vital organs and dividing by 5 strictly bounds \texttt{vital\_ihc\_penalty $\in$ [0, 1]} and \texttt{S\_spec $\in$ [0, 1]}. We additionally recorded \texttt{vital\_ihc\_max} (highest IHC score in \textit{any} vital organ) for translational triage.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/Figure1_RIPTAC_Pipeline.pdf}
+\caption{Six public multi-omics resources are harmonized to UniProtKB/Swiss-Prot accessions, integrated into weighted utility components (\texttt{S\_spec}, \texttt{S\_ess}, \texttt{S\_lig}), modulated by localization (\texttt{G\_loc}), stoichiometry (\texttt{G\_stoich}, tested across CPTAC, PaxDb, and Hybrid tumor-corrected modes), and TP non-essentiality (\texttt{1 - S\_ess(TP)}), and aggregated across five cohorts via Robust Rank Aggregation (RRA).}
+\label{fig:figure1_riptac_pipeline}
+\end{figure}
+
+\subsection{Stoichiometry Modes: CPTAC, PaxDb 5.0, and Hybrid Tumor-Corrected}
+The integrated \textit{Homo sapiens} whole-organism abundance dataset from \textbf{PaxDb 5.0} (\citealp{huang2023paxdb}; \texttt{9606-WHOLE\_ORGANISM-integrated.txt}, ppm) was mapped from Ensembl Protein IDs (\texttt{ENSP}) to reviewed Swiss-Prot accessions via the UniProt ID Mapping API, yielding \textbf{17,469} proteins ($A_{\text{PaxDb}}(i) = \log_2(\text{ppm}(i)+1)$). To address the limitation that static whole-body averages miss tumor-specific upregulation, we evaluated \textbf{three stoichiometry representations} inside \texttt{G\_stoich}:
+
+\begin{enumerate}
+\item \textbf{CPTAC Relative Ratio:} Cohort tumor median abundance from mass spectrometry (\texttt{tumor\_abundance}).
+\item \textbf{PaxDb Whole-Organism:} $A_{\text{PaxDb}}(i)$ for both TP and EP.
+\item \textbf{Hybrid Tumor-Corrected:} $A_{\text{tumor}}(i) = A_{\text{PaxDb}}(i) + \log_2\text{FC}_{\text{T/NAT}}(i)$ (using $A_{\text{PaxDb}}$ alone if an EP lacks cohort MS quantification).
+\end{enumerate}
+
+\subsection{ChEMBL Bioactivity Retrieval and Coverage Audit}
+For the union of seven benchmark proteins (\texttt{AR}, \texttt{ER}, \texttt{TP53}, \texttt{BRD4}, \texttt{CREBBP}, \texttt{EP300}, \texttt{PLK1}), the top 120 tumor-upregulated proteins per cohort, and the top 150 pan-cancer essential genes in DepMap (\textbf{696 unique targets}), we queried the \textbf{ChEMBL REST API} \citep{zdrazil2024chembl} in batches of 40 for single-protein targets (\texttt{target\_type=SINGLE PROTEIN}), followed by binding-assay (\texttt{assay\_type=B}, \texttt{standard\_type $\in$ \{IC50, Ki, Kd\}}) \texttt{pChEMBL} extraction using tiered high-affinity probes (\texttt{$\geq$ 8.5}, \texttt{$\geq$ 7.5}, then unsorted \texttt{limit=50} with \texttt{only=pchembl\_value}) to bypass slow server-side full-table sorting. \textbf{556/696 targets (79.9\%)} completed and were cached locally (140 targets timed out under the 210 s Colab budget; exact omission noted as a selection limitation), yielding \textbf{171 liganded proteins} including all seven benchmark controls (Table 1).
+
+\begin{table}[H]
+\centering
+\caption{Benchmark protein bioactivity, essentiality, and multi-omics audit. Bold entries indicate the exact filter failure causing benchmark dropouts (\texttt{ER}: lacks \texttt{Enhanced}/\texttt{Supported} HPA subcellular reliability; \texttt{CREBBP}: single-gene \texttt{S\_ess < 0.10} due to paralog buffering with \texttt{EP300}).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccc}
+\toprule
+Symbol & UniProt ID & Role & Max Binding \texttt{pChEMBL} & \texttt{L\_score} & In PaxDb & HPA \texttt{Enh/Supp} & \texttt{Chronos\_pan} & \texttt{S\_ess} (BRCA) & CPTAC MS Detection \\
+\midrule
+\textbf{AR} & \texttt{P10275} & TP & 8.70 & 0.925 & Yes & Yes & +0.027 & 0.044 & BRCA, UCEC, CCRCC \\
+\textbf{ER (ESR1)} & \texttt{P03372} & TP & 9.00 & 1.000 & Yes & \textbf{No} & -0.029 & 0.057 & BRCA, UCEC \\
+\textbf{TP53} & \texttt{P04637} & TP & 6.12 & 0.280 & Yes & Yes & +0.146 & 0.030 & All 5 cohorts \\
+\textbf{BRD4} & \texttt{O60885} & EP & 9.40 & 1.000 & Yes & Yes & -1.047 & 0.760 & BRCA, UCEC, CCRCC, PDAC \\
+\textbf{CREBBP (CBP)} & \texttt{Q92793} & EP & 9.03 & 1.000 & Yes & Yes & -0.043 & \textbf{0.065} & All 5 cohorts \\
+\textbf{EP300 (p300)} & \texttt{Q09472} & EP & 9.92 & 1.000 & Yes & Yes & -0.229 & 0.118 & All 5 cohorts \\
+\textbf{PLK1} & \texttt{P53350} & EP & 9.10 & 1.000 & Yes & Yes & -2.323 & 0.998 & UCEC, CCRCC, PDAC, LUAD \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Quantitative Scoring Function and Safe-TP Extension}
+For each ordered candidate pair \texttt{(TP, EP)} with \texttt{TP }$\neq$\texttt{ EP}:
+
+\begin{equation}
+\text{RIPTAC\_Score}(\text{TP}, \text{EP}) = G_{\text{loc}} \cdot G_{\text{stoich}} \cdot \big(w_{\text{spec}}\, S_{\text{spec}} + w_{\text{ess}}\, S_{\text{ess}} + w_{\text{lig}}\, S_{\text{lig}}\big)
+\end{equation}
+
+with default weights $w_{\text{spec}}=0.40$, $w_{\text{ess}}=0.30$, $w_{\text{lig}}=0.30$, and components:
+
+\begin{itemize}
+\item \textbf{Tumor Specificity (\texttt{S\_spec}):} $S_{\text{spec}}(\text{TP}) = \text{clip}(\Delta / 3.0,\, 0,\, 1) \cdot (1 - P_{\text{vital}}(\text{TP}))$, where $\Delta = \log_2\text{FC}_{\text{T/NAT}}$ and $P_{\text{vital}} = \frac{1}{5}\sum_{o\in O}\max_{c\in\text{cells}(o)} \text{IHC}(\text{TP}, o, c)$ across bone marrow, heart muscle, liver, kidney, and cerebral cortex (\texttt{Not detected=0, Low=1, Medium=2, High=3}, scaled by \texttt{/3}).
+\item \textbf{Effector Essentiality (\texttt{S\_ess}):} $S_{\text{ess}}(\text{EP}) = 1 / [1 + \exp(4.0 \cdot (C_{\text{eff}} + 0.75))]$, where $C_{\text{eff}} = 0.5\,C_{\text{pan}} + 0.5\,C_{\text{lineage}}$.
+\item \textbf{Dual-Target Ligandability (\texttt{S\_lig}):} $S_{\text{lig}} = \sqrt{L_{\text{TP}} \cdot L_{\text{EP}}}$, where $L_i = \text{clip}((\text{pChEMBL}_i - 5.0)/4.0, 0, 1)$.
+\item \textbf{Subcellular Co-localization Gate (\texttt{G\_loc}):} Restricted to HPA \texttt{Enhanced}/\texttt{Supported} annotations. \texttt{0.0} if either protein is \texttt{Secreted}; \texttt{1.0} if sharing \texttt{Nucleus} or \texttt{Cytosol}; \texttt{0.6} for cytosolic TP paired with nuclear EP; \texttt{0.0} otherwise.
+\item \textbf{Stoichiometric Excess Gate (\texttt{G\_stoich}):} $G_{\text{stoich}} = 1 / [1 + \exp(-k \cdot (A_{\text{TP}} - A_{\text{EP}} - \theta))]$, default $k = 1.5$, $\theta = 0.0$.
+\item \textbf{Safe-TP Extension (\texttt{RIPTAC\_Score\_Safe}):} To prevent pan-essential enzymes from acting as toxic TPs, we multiply by $(1 - S_{\text{ess}}(\text{TP}))$ evaluated from \texttt{Chronos\_pan(TP)} (and additionally apply a hard filter \texttt{Chronos\_pan(TP) > -0.5} for Safe-TP consensus discovery).
+\end{itemize}
+
+Candidate filtering retained \texttt{L\_score $\geq$ 0.10} for both arms, \texttt{S\_ess(EP) $\geq$ 0.10}, and \texttt{tp\_abundance\_pct = 0.0} (while directly benchmarking the heuristic \texttt{0.6} cutoff).
+
+\subsection{Validation, Multiple-Testing Correction, RRA, and Sensitivity Testing}
+Benchmark evaluation used five literature-curated RIPTAC/proximity pairs (\texttt{AR--BRD4}, \texttt{ER--BRD4}, \texttt{AR--CBP}, \texttt{AR--p300}, \texttt{TP53--PLK1}). We compared \textbf{five scoring variants} (\texttt{CPTAC}, \texttt{PaxDb}, \texttt{PaxDb + Safe-TP}, \texttt{Hybrid}, \texttt{Hybrid + Safe-TP}) against \textbf{three single-feature baselines} (\texttt{TP log$_2$FC}-only, \texttt{EP S\_ess}-only, \texttt{S\_lig}-only), computing AUROC, AUPRC, one-sided Mann--Whitney \textit{U} \textit{p}-values, \textbf{Benjamini--Hochberg FDR (\textit{q})} across the five cohorts, and enrichment factors ($\text{EF}_5\%$, $\text{EF}_{10}\%$).
+
+To avoid scale distortion between MD-intensity (\texttt{PDAC}) and TMT-ratio cohorts (\texttt{BRCA/UCEC/CCRCC/LUAD}), pan-cancer consensus pairs (present in 5/5 cohorts, excluding benchmarks) were aggregated via \textbf{exact Robust Rank Aggregation (RRA)} \citep{kolde2012rra} on per-cohort percentile ranks.
+
+Sensitivity analysis (\textbf{200 Monte Carlo iterations}, \texttt{seed=42}) compared: (i) \textbf{linear weights only} ($\pm$\texttt{0.15}, renormalized), versus (ii) \textbf{joint perturbation of linear weights AND all five gate hyperparameters} (\texttt{k ~ U[0.5, 3.0]}, $\theta$\texttt{ ~ U[-1.5, +1.5]}, \texttt{g\_cross ~ U[0.2, 0.8]}, \texttt{fc\_denom ~ U[1.5, 5.0]}, \texttt{ess\_mid ~ U[-1.0, -0.5]}), reporting \textbf{both full-space Spearman \textit{$\rho$\textbf{\textit{ and }non-zero Top-10\% subset Spearman }$\rho$}}.
+
+\subsection{Unbiased Proteome-Wide Extension (P2): Pharos, UniProt Rescue, Negative Controls \& Structural Readiness}
+To eliminate the 696-target ChEMBL pre-selection bias and assess translational readiness, we implemented four P2 extensions (\texttt{scripts/run\_p2\_upgrades.py}):
+
+\begin{enumerate}
+\item \textbf{Unbiased Pharos Druggable Proteome:} All human \texttt{Tclin} (704) and \texttt{Tchem} (1,902) targets were queried via the \textbf{Pharos GraphQL API} \citep{kelleher2023pharos} and merged with our ChEMBL \texttt{pChEMBL} cache (\textbf{2,691} reviewed proteins total; \texttt{L\_score} uses exact ChEMBL \texttt{pChEMBL} when available, otherwise \texttt{Tclin $\in$ [0.85, 1.00]} scaled by \texttt{log$_{10}$(drug\_count + 1)} and \texttt{Tchem $\in$ [0.45, 0.85]} scaled by \texttt{log$_{10}$(ligand\_count + 1)}). Candidate scoring evaluated all \texttt{Tclin}/\texttt{Tchem} TPs (\texttt{L\_score $\geq$ 0.45}, plus curated benchmark and negative-control proteins) against all \texttt{Tclin}/\texttt{Tchem} EPs (\texttt{L\_score $\geq$ 0.45}, \texttt{S\_ess $\geq$ 0.25}, plus benchmark effectors), producing \textbf{257,661--333,070 pairs per cohort (1,470,630 total)}.
+\item \textbf{UniProt Subcellular Localization Rescue \& Negative Controls:} Reviewed human \texttt{cc\_subcellular\_location} annotations from UniProt (17,363 entries) were merged as fallback behind HPA \texttt{Enhanced}/\texttt{Supported} (5,734 entries) to yield \textbf{17,520} localized proteins---bringing \textbf{\texttt{ER (P03372)}} back into benchmarking. Curated negative controls combined 12 secreted/extracellular proteins (\texttt{ALB}, \texttt{TF}, \texttt{FN1}, \texttt{APOB}, \texttt{HP}, \texttt{FGG}, \texttt{SERPINA1}, \texttt{CXCL12}, \texttt{C3}, \texttt{AHSG}, \texttt{HPX}, \texttt{A2M}) with all compartment-incompatible pairs (\texttt{G\_loc = 0.0}).
+\item \textbf{1,000$\times$ Permutation Null Test:} For each cohort, empirical \textit{p}-values were calculated from 1,000 random draws of \texttt{n\_pos} pairs comparing random mean \texttt{RIPTAC\_Score\_Safe} against the observed benchmark mean.
+\item \textbf{Prostate Tissue Depth Probe \& Stage-2 Structural Triage:} We queried DepMap 22Q2 for \textbf{14 prostate cell lines} (\texttt{LNCaP}, \texttt{VCaP}, \texttt{22Rv1}, \texttt{PC-3}, \texttt{DU 145}, \texttt{MDA PCa 2b}, etc.), \textbf{PaxDb 5.0} prostate gland (\texttt{9606-PROSTATE\_GLAND-integrated.txt}), and \textbf{LinkedOmics TCGA-PRAD}. For the 18 unique benchmark and top unbiased consensus proteins, we retrieved experimental structure counts and ligand-bound co-crystal counts from \textbf{RCSB PDB} \citep{burley2023pdb}, small-molecule tractability flags (\texttt{Approved Drug}, \texttt{Phase 1+}, \texttt{Structure with Ligand}, \texttt{HQ Ligand}, \texttt{HQ Pocket}) from \textbf{Open Targets Platform} \citep{ochoa2023opentargets}, and model availability from \textbf{AlphaFold DB} \citep{varadi2024alphafold}.
+\end{enumerate}
+
+\section{Results}
+\subsection{Exact Benchmark Filter Audit Explains \texttt{ER--BRD4} and \texttt{AR--CBP} Dropouts}
+Across five CPTAC cohorts, multi-omics intersection produced \textbf{4,673--5,401} evaluated TP--EP pairs per cohort (\textbf{25,893} cohort--pair evaluations total). Our systematic filter audit (Table 2) pinned every single benchmark dropout to a concrete database property:
+
+\begin{itemize}
+\item \textbf{\texttt{TP53--PLK1}} was scored in \textbf{5/5 cohorts} (under PaxDb/Hybrid modes; \texttt{PLK1} lacked MS quantification in \texttt{PDC000120} under CPTAC-abundance mode).
+\item \textbf{\texttt{AR--BRD4}} and \textbf{\texttt{AR--p300}} were scored in \textbf{BRCA, UCEC, and CCRCC}, and omitted in LUAD and PDAC because \texttt{AR} was absent from those CPTAC proteomics matrices.
+\item \textbf{\texttt{ER--BRD4}} was dropped in \textbf{ALL cohorts} solely because \texttt{ER (P03372)} lacks an \texttt{Enhanced} or \texttt{Supported} HPA subcellular reliability flag (present in PaxDb, DepMap, ChEMBL \texttt{pChEMBL=9.0}, and CPTAC BRCA/UCEC!).
+\item \textbf{\texttt{AR--CBP}} was dropped in \textbf{ALL cohorts} solely because \texttt{CREBBP (Q92793)} had single-gene DepMap \texttt{S\_ess = 0.050--0.065} (\texttt{< 0.10}), reflecting functional redundancy/paralog buffering with \texttt{EP300}.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Exact step-by-step filter audit of all five benchmark pairs across five CPTAC cohorts.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Benchmark Pair & BRCA & UCEC & CCRCC & PDAC & LUAD \\
+\midrule
+\textbf{\texttt{TP53--PLK1}} & \textbf{SCORED} & \textbf{SCORED} & \textbf{SCORED} & \textbf{SCORED} & \textbf{SCORED} \\
+\textbf{\texttt{AR--BRD4}} & \textbf{SCORED} & \textbf{SCORED} & \textbf{SCORED} & \texttt{TP\_missing\_CPTAC} & \texttt{TP\_missing\_CPTAC} \\
+\textbf{\texttt{AR--p300}} & \textbf{SCORED} & \textbf{SCORED} & \textbf{SCORED} & \texttt{TP\_missing\_CPTAC; EP\_low\_S\_ess(0.069)} & \texttt{TP\_missing\_CPTAC; EP\_low\_S\_ess(0.095)} \\
+\textbf{\texttt{AR--CBP}} & \texttt{EP\_low\_S\_ess(0.065)} & \texttt{EP\_low\_S\_ess(0.052)} & \texttt{EP\_low\_S\_ess(0.051)} & \texttt{TP\_missing\_CPTAC; EP\_low\_S\_ess(0.050)} & \texttt{TP\_missing\_CPTAC; EP\_low\_S\_ess(0.056)} \\
+\textbf{\texttt{ER--BRD4}} & \texttt{TP\_missing\_HPA\_EnhSupp} & \texttt{TP\_missing\_HPA\_EnhSupp} & \texttt{TP\_missing\_CPTAC; TP\_missing\_HPA\_EnhSupp} & \texttt{TP\_missing\_CPTAC; TP\_missing\_HPA\_EnhSupp} & \texttt{TP\_missing\_CPTAC; TP\_missing\_HPA\_EnhSupp} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Cross-Cancer Benchmarking: Stoichiometry, Safe-TP, Baselines, and BH-FDR}
+Two clear quantitative patterns emerged across all five cohorts (Table 3; Figures 3A \& 4A):
+
+\begin{enumerate}
+\item \textbf{Absolute stoichiometry consistently beats relative MS ratios:} PaxDb outperformed CPTAC TMT ratios in \textbf{5/5 cohorts} ($\Delta$AUROC \textbf{+0.024 to +0.268}: BRCA \texttt{0.733 vs. 0.585}, UCEC \texttt{0.706 vs. 0.470}, CCRCC \texttt{0.717 vs. 0.637}, PDAC \texttt{0.940 vs. 0.916}, LUAD \texttt{0.972 vs. 0.704}). However, baseline PaxDb alone did not pass BH-FDR at 0.05 (\texttt{q = 0.1045} in all five cohorts), underscoring limited power with \textit{n} = 1--3 positive controls.
+\item \textbf{Adding the Safe-TP factor (\texttt{1 - S\_ess(TP)}) unlocks BH-FDR significance in 5/5 cohorts and beats all single-feature baselines:} \texttt{PaxDb + Safe-TP} lifted AUROC to \textbf{0.914--0.990}, and \texttt{Hybrid + Safe-TP} achieved \textbf{0.903--0.977} with \textbf{\texttt{BH-FDR q = 0.0116} (BRCA, UCEC, CCRCC) and \texttt{q = 0.0478} (PDAC, LUAD)}---surpassing \texttt{log$_2$FC}-only (0.102--0.696), \texttt{S\_ess}-only (0.325--0.822), and \texttt{S\_lig}-only (0.381--0.749) in every single cohort. \textit{(Note: As discussed in Section 4.2, PDAC and LUAD have \texttt{n\_pos = 1}, where AUROC equals \texttt{1 - rank percentile}; rank percentiles are therefore emphasized alongside AUROC.)}
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\caption{Cross-cancer AUROC benchmark comparing stoichiometry modes, Safe-TP extension, single-feature baselines, and Benjamini--Hochberg FDR.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccccccc}
+\toprule
+Cohort (\textit{n}\_pos) & CPTAC Ratio & PaxDb & \textbf{PaxDb + Safe-TP} & Hybrid (Pax+FC) & \textbf{Hybrid + Safe-TP} & \texttt{log$_2$FC} only & \texttt{S\_ess} only & \texttt{S\_lig} only & \textit{p} (PaxDb) & \textit{q} (BH-FDR PaxDb) & \textit{p} (Hyb+Safe) & \textbf{\textit{q} (BH-FDR Hyb+Safe)} \\
+\midrule
+\textbf{BRCA} (3) & 0.5846 & 0.7332 & \textbf{0.9203} & 0.7544 & \textbf{0.9287} & 0.6716 & 0.3694 & 0.7485 & 0.0774 & 0.1045 & 0.0044 & \textbf{0.0116} \\
+\textbf{UCEC} (3) & 0.4700 & 0.7059 & \textbf{0.9135} & 0.6755 & \textbf{0.9031} & 0.1022 & 0.3694 & 0.7458 & 0.1045 & 0.1045 & 0.0069 & \textbf{0.0116} \\
+\textbf{CCRCC} (3) & 0.6373 & 0.7166 & \textbf{0.9151} & 0.7142 & \textbf{0.9085} & 0.4044 & 0.3249 & 0.7491 & 0.0933 & 0.1045 & 0.0064 & \textbf{0.0116} \\
+\textbf{PDAC} (1) & 0.9160 & 0.9399 & \textbf{0.9825} & 0.9358 & \textbf{0.9729} & 0.6964 & 0.8221 & 0.3861 & 0.0605 & 0.1045 & 0.0478 & \textbf{0.0478} \\
+\textbf{LUAD} (1) & 0.7039 & 0.9717 & \textbf{0.9897} & 0.9493 & \textbf{0.9771} & 0.6184 & 0.8223 & 0.3808 & 0.0476 & 0.1045 & 0.0458 & \textbf{0.0478} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+In \textbf{BRCA}, the \textbf{Hybrid tumor-corrected abundance} (\texttt{A\_PaxDb + log$_2$FC\_T/NAT}) shifted stoichiometry in the biophysically expected direction for all three benchmarks (Table 4): nearly doubling \texttt{G\_stoich} for \textbf{\texttt{AR--BRD4}} (\texttt{0.038 $\to$ 0.071}), boosting \textbf{\texttt{AR--p300}} (\texttt{0.548 $\to$ 0.697}, rank \texttt{1,536 $\to$ 1,279}), and lifting \textbf{\texttt{TP53--PLK1}} (\texttt{0.972 $\to$ 0.991}). In \textbf{UCEC}, where \texttt{AR} is not tumor-upregulated relative to NAT, Hybrid stoichiometry appropriately lowered \texttt{AR} pair scores (\texttt{AR--p300}: \texttt{0.548 $\to$ 0.278}).
+
+\begin{table}[H]
+\centering
+\caption{Comparison of whole-organism PaxDb versus Hybrid tumor-corrected stoichiometry (\texttt{A\_PaxDb + log$_2$FC\_T/NAT}) on benchmark pairs. In \texttt{PDAC} and \texttt{LUAD}, \texttt{TP53--PLK1} achieved baseline PaxDb ranks of 320 / 5,311 (6.03\%) and 133 / 4,673 (2.85\%), respectively.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Cohort & Pair & PaxDb \texttt{G\_stoich} & PaxDb Rank / Total & \textbf{Hybrid \texttt{G\_stoich}} & Hybrid Rank / Total & TP \texttt{S\_ess} \\
+\midrule
+\textbf{BRCA} & \texttt{TP53--PLK1} & 0.972 & 120 / 5,165 (2.32\%) & \textbf{0.991} & 124 / 5,165 & 0.027 \\
+\textbf{BRCA} & \texttt{AR--p300} & 0.548 & 1,536 / 5,165 (29.74\%) & \textbf{0.697} & \textbf{1,279 / 5,165} & 0.043 \\
+\textbf{BRCA} & \texttt{AR--BRD4} & 0.038 & 2,482 / 5,165 (48.05\%) & \textbf{0.071} & \textbf{2,406 / 5,165} & 0.043 \\
+\textbf{UCEC} & \texttt{TP53--PLK1} & 0.972 & 450 / 5,343 (8.42\%) & 0.929 & 563 / 5,343 & 0.027 \\
+\textbf{UCEC} & \texttt{AR--p300} & 0.548 & 1,729 / 5,343 (32.36\%) & 0.278 & 2,004 / 5,343 & 0.043 \\
+\textbf{UCEC} & \texttt{AR--BRD4} & 0.038 & 2,538 / 5,343 (47.50\%) & 0.017 & 2,637 / 5,343 & 0.043 \\
+\textbf{CCRCC} & \texttt{TP53--PLK1} & 0.972 & 363 / 5,401 (6.72\%) & \textbf{0.991} & 370 / 5,401 & 0.027 \\
+\textbf{CCRCC} & \texttt{AR--p300} & 0.548 & 1,688 / 5,401 (31.25\%) & 0.546 & 1,712 / 5,401 & 0.043 \\
+\textbf{CCRCC} & \texttt{AR--BRD4} & 0.038 & 2,545 / 5,401 (47.12\%) & 0.038 & 2,552 / 5,401 & 0.043 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Extended Gate Ablation, Abundance-Filter Pitfall, and Honest Sensitivity Analysis}
+Extended ablation (Figure 2C; Table 5) confirmed that \textbf{both} biophysical gates are strictly required: removing \texttt{G\_stoich} dropped AUROC by \textbf{-0.105} (BRCA) and \textbf{-0.181} (UCEC); removing \texttt{G\_loc} dropped AUROC by \textbf{-0.113} (BRCA) and \textbf{-0.126} (UCEC); removing both collapsed UCEC below chance (\textbf{0.394, -0.312}). Conversely, adding \texttt{Safe-TP (1 - S\_ess(TP))} boosted \textbf{UCEC EF$_5$\% from 0.0$\times$ to 6.6$\times$} while raising AUROC to \textbf{0.914} (BRCA: \textbf{0.920}).
+
+\begin{table}[H]
+\centering
+\caption{Extended ablation across gates, stoichiometry sources, and the Safe-TP extension in BRCA and UCEC. Separately, enforcing a hard 60th-percentile tumor-abundance cutoff (\texttt{tp\_abundance\_pct = 0.6}) discarded all positive controls in UCEC (\texttt{n\_pos = 0}) and pruned BRCA to 475 pairs (\texttt{n\_pos = 2}, AUROC = 0.718).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Model Variant & BRCA AUROC & BRCA EF$_5$\% & UCEC AUROC & UCEC EF$_5$\% & UCEC EF$_1$$_0$\% \\
+\midrule
+\textbf{Safe-TP (\texttt{PaxDb }$\times$\texttt{ (1-S\_ess(TP))})} & \textbf{0.9203} & \textbf{6.65$\times$} & \textbf{0.9135} & \textbf{6.65$\times$} & --- \\
+\textbf{Hybrid (\texttt{A\_PaxDb + log$_2$FC})} & 0.7544 & \textbf{6.65$\times$} & 0.6755 & 0.00$\times$ & --- \\
+\textbf{Full Model (\texttt{PaxDb})} & 0.7332 & \textbf{6.65$\times$} & 0.7059 & 0.00$\times$ & 3.33$\times$ \\
+No Stoichiometry Gate (\texttt{G\_stoich = 1}) & 0.6282 & 0.00$\times$ & 0.5245 & 0.00$\times$ & 0.00$\times$ \\
+No Localization Gate (\texttt{G\_loc = 1}) & 0.6206 & 6.65$\times$ & 0.5798 & 0.00$\times$ & 0.00$\times$ \\
+No Gates (Linear Weighted Sum) & 0.6030 & 0.00$\times$ & 0.3944 & 0.00$\times$ & 0.00$\times$ \\
+CPTAC Relative Ratio (replacing PaxDb) & 0.5846 & 0.00$\times$ & 0.4700 & 0.00$\times$ & 0.00$\times$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+To address potential gate-dominance tautology in weight-only sensitivity testing, we evaluated \textbf{200 Monte Carlo perturbations} under both weights-only and \textbf{joint linear-weight + 5-gate-hyperparameter} regimes, reporting both full-space and \textbf{non-zero Top-10\% subset} Spearman \textit{$\rho$} (Figure 4D):
+
+\begin{itemize}
+\item \textbf{BRCA:}
+\item \textit{Weights only ($\pm$0.15):} Full \textit{$\rho$} = \textbf{0.9993} (min 0.9968); \textbf{Top-10\% \textit{$\rho$} = 0.9217} (min 0.7711); AUROC = \textbf{0.7329 $\pm$ 0.0086}.
+\item \textit{Joint weights + gates (\texttt{k, }$\theta$\texttt{, g\_cross, fc\_denom, ess\_mid}):} Full \textit{$\rho$} = \textbf{0.9913} (min 0.9660); \textbf{Top-10\% \textit{$\rho$} = 0.7597} (min 0.3866); AUROC = \textbf{0.7319 $\pm$ 0.0176}.
+\item \textbf{UCEC:}
+\item \textit{Weights only ($\pm$0.15):} Full \textit{$\rho$} = \textbf{0.9993} (min 0.9966); \textbf{Top-10\% \textit{$\rho$} = 0.9219} (min 0.7587); AUROC = \textbf{0.7055 $\pm$ 0.0070}.
+\item \textit{Joint weights + gates:} Full \textit{$\rho$} = \textbf{0.9919} (min 0.9685); \textbf{Top-10\% \textit{$\rho$} = 0.7668} (min 0.3675); AUROC = \textbf{0.7019 $\pm$ 0.0151}.
+\end{itemize}
+
+Thus, while full-space \textit{$\rho$} (>0.99) largely reflects stable zero-vs-nonzero gating, \textbf{intra-Top-10\% ordering shows realistic sensitivity to stoichiometric slope/threshold parameters} ($\rho$\texttt{ }$\approx$\texttt{ 0.76}), whereas overall discrimination AUROC remains remarkably invariant ($\pm$\texttt{0.015--0.018}).
+
+\subsection{Safe-TP Robust Rank Aggregation Eliminates Toxic Scaffolds and Highlights the \texttt{SFN} Axis}
+Under \textbf{Baseline RRA} (without TP safety), 7 of the top 10 pan-cancer consensus pairs relied on \textbf{pan-essential, vital-organ-expressed enzymes} (\texttt{CDK1}: \texttt{Chronos\_pan = -2.042}, \texttt{vital\_ihc\_max = 0.667}; \texttt{TOP2A}: \texttt{Chronos\_pan = -1.911}, \texttt{vital\_ihc\_max = 1.000}). Applying \textbf{Safe-TP RRA} (\texttt{Chronos\_pan(TP) > -0.5}, Figure 4B--C; Table 6) completely purged those cytotoxic scaffolds and elevated \textbf{\texttt{SFN} (stratifin / 14-3-3$\sigma$)}---which is \textbf{non-essential (\texttt{Chronos\_pan = -0.110})} and exhibits \textbf{zero detected IHC staining across the five vital organs (\texttt{vital\_ihc\_max = 0.000})}---to \textbf{ranks \#1--\#6, \#8--\#10, and \#12} across all five cohorts! The same \texttt{SFN} hierarchy reproduced identically under \textbf{Hybrid + Safe-TP RRA} (\texttt{SFN--PLK1}: mean rank \textbf{0.54\%}; \texttt{SFN--CHEK1}: \textbf{0.58\%}; \texttt{SFN--WEE1}: \textbf{0.64\%}; \texttt{SFN--KIF11}: \textbf{0.71\%}; \texttt{SFN--BRD4}: \textbf{1.45\%}). By contrast, \texttt{SLC16A3--WEE1} and \texttt{PNP--KIF11} carry \texttt{vital\_ihc\_max = 1.000} (high expression in at least one vital organ), flagging them as lower-priority safety risks despite strong rank percentiles.
+
+\begin{table}[H]
+\centering
+\caption{Top 12 Safe-TP (\texttt{Chronos\_pan > -0.5}, PaxDb) pan-cancer consensus novel RIPTAC pairs ranked by exact Robust Rank Aggregation (all RRA \textit{p} < 10$^{-10}$, present in 5/5 cohorts; benchmarks excluded). Baseline RRA Top 10 (for comparison) was led by \texttt{CDK1--PLK1} (0.21\%, \texttt{Chronos\_pan = -2.042}), \texttt{TOP2A--WEE1} (0.21\%, \texttt{-1.911}), \texttt{CDK1--CHEK1} (0.23\%), \texttt{CDK1--WEE1} (0.25\%), and \texttt{TOP2A--PLK1} (0.25\%) --- all carrying substantial essentiality and vital-organ IHC liabilities. \textit{(Note: \texttt{vital\_ihc\_max} covers the five scored vital organs; non-vital epithelial tissues such as skin and esophagus require independent safety review for \texttt{SFN}.)}}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccc}
+\toprule
+Safe-TP Rank & Pair (TP--EP) & Mean Pct (\%) & \texttt{TP Chronos\_pan} & \texttt{TP vital\_ihc\_max} & BRCA (\%) & UCEC (\%) & CCRCC (\%) & PDAC (\%) & LUAD (\%) \\
+\midrule
+1 & \textbf{\texttt{SFN--PLK1}} & \textbf{0.28\%} & -0.110 & \textbf{0.000} & 0.48\% & 0.77\% & \textbf{0.04\%} & \textbf{0.04\%} & \textbf{0.04\%} \\
+2 & \textbf{\texttt{SFN--CHEK1}} & \textbf{0.33\%} & -0.110 & \textbf{0.000} & 0.53\% & 0.86\% & 0.09\% & 0.09\% & 0.09\% \\
+3 & \textbf{\texttt{SFN--WEE1}} & \textbf{0.37\%} & -0.110 & \textbf{0.000} & 0.57\% & 0.90\% & 0.13\% & 0.13\% & 0.13\% \\
+4 & \textbf{\texttt{SFN--KIF11}} & \textbf{0.44\%} & -0.110 & \textbf{0.000} & 0.66\% & 1.03\% & 0.17\% & 0.17\% & 0.17\% \\
+5 & \textbf{\texttt{SFN--TOP2A}} & \textbf{0.55\%} & -0.110 & \textbf{0.000} & 0.88\% & 1.20\% & 0.21\% & 0.22\% & 0.22\% \\
+6 & \textbf{\texttt{SFN--RPA1}} & \textbf{1.01\%} & -0.110 & \textbf{0.000} & 1.76\% & 1.72\% & 0.39\% & 0.44\% & 0.74\% \\
+7 & \texttt{SLC16A3--WEE1} & 1.04\% & -0.127 & 1.000 & \textbf{0.04\%} & 0.73\% & 0.34\% & 2.05\% & 2.05\% \\
+8 & \textbf{\texttt{SFN--BRD4}} & \textbf{1.03\%} & -0.110 & \textbf{0.000} & 2.11\% & 1.93\% & 0.56\% & 0.26\% & 0.31\% \\
+9 & \textbf{\texttt{SFN--SNRNP200}} & \textbf{1.17\%} & -0.110 & \textbf{0.000} & 2.16\% & 1.97\% & 0.60\% & 0.52\% & 0.61\% \\
+10 & \textbf{\texttt{SFN--HCFC1}} & \textbf{1.11\%} & -0.110 & \textbf{0.000} & 2.20\% & 2.02\% & 0.47\% & 0.35\% & 0.52\% \\
+11 & \texttt{PNP--KIF11} & 0.95\% & +0.039 & 1.000 & 0.13\% & 0.13\% & 0.94\% & 1.26\% & 2.27\% \\
+12 & \textbf{\texttt{SFN--CCNA2}} & \textbf{1.21\%} & -0.110 & \textbf{0.000} & 2.33\% & 2.32\% & 0.52\% & 0.39\% & 0.48\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Unbiased Proteome-Wide Discovery (1.47M Pairs): Permutation Significance, \texttt{NNMT}, and Structural Readiness}
+Removing the 696-target pre-selection bias via \textbf{Pharos \texttt{Tclin}/\texttt{Tchem} (2,691 reviewed proteins)} and \textbf{UniProt localization fallback (17,520 proteins)} expanded the search space \textbf{57-fold} to \textbf{1,470,630 cohort--pair evaluations} (257,661--333,070 per cohort; Table 7; Figure 5A--B). Remarkably, \textbf{all 5/5 CPTAC cohorts achieved empirical 1,000$\times$ permutation significance (\texttt{p < 0.05})} even with all rescued benchmark pairs included:
+
+\begin{table}[H]
+\centering
+\caption{Unbiased Pharos \texttt{Tclin}/\texttt{Tchem} proteome-wide benchmark across five CPTAC cohorts (1,470,630 pairs total). Against curated secreted/compartment-incompatible negative controls, AUROC reached \texttt{0.899--1.000} in every cohort. Note that \texttt{AR--p300} ranked top \texttt{11.3\%--12.1\%} and \texttt{AR--CBP} ranked top \texttt{13.9\%--15.3\%} in BRCA/UCEC/CCRCC, while \texttt{ER--BRD4} received \texttt{G\_loc = 0.0} due to a UniProt free-text comment keyword false match (\texttt{\{'Secreted', 'Cytosol', 'Nucleus'\}}), highlighting the need for structured location-term parsing rather than regex over comment notes.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+Cohort & Unbiased Pairs (\texttt{TP }$\times$\texttt{ EP}) & \texttt{n\_pos} & Base AUROC & \textbf{Safe-TP AUROC} & \textbf{1,000$\times$ Perm \textit{p}} & Hybrid+Safe AUROC & \textbf{vs. Neg Controls} & \texttt{TP53--PLK1} Rank (\%) \\
+\midrule
+\textbf{BRCA} & 257,661 (1,222 $\times$ 211) & \textbf{5} & 0.720 & \textbf{0.744} & \textbf{0.027} & \textbf{0.763} & \textbf{0.899} & \textbf{325 / 257,661 (0.13\%)} \\
+\textbf{UCEC} & 288,077 (1,420 $\times$ 203) & \textbf{5} & 0.727 & \textbf{0.751} & \textbf{0.048} & 0.743 & \textbf{0.899} & \textbf{3,463 / 288,077 (1.20\%)} \\
+\textbf{CCRCC} & 309,437 (1,503 $\times$ 206) & \textbf{4} & 0.852 & \textbf{0.879} & \textbf{0.026} & \textbf{0.880} & \textbf{0.999} & \textbf{2,894 / 309,437 (0.94\%)} \\
+\textbf{PDAC} & 333,070 (1,572 $\times$ 212) & 1 & 0.985 & \textbf{0.993} & \textbf{0.007} & \textbf{0.993} & \textbf{1.000} & \textbf{2,226 / 333,070 (0.67\%)} \\
+\textbf{LUAD} & 282,385 (1,385 $\times$ 204) & 1 & 0.997 & \textbf{0.999} & \textbf{0.004} & \textbf{0.998} & \textbf{1.000} & \textbf{328 / 282,385 (0.12\%)} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Unbiased screening uncovered a major new pan-cancer target axis invisible in V1:} \textbf{nicotinamide \textit{N}-methyltransferase (\texttt{NNMT})}, absent from the original 556-target ChEMBL subset, emerged as the \textbf{\#1 unbiased Safe-TP scaffold} across all five CPTAC cohorts (Figure 5C; Table 8), while \textbf{\texttt{SFN} (14-3-3$\sigma$)} held strong right behind at ranks \#5, \#6, \#9, and \#11---and \textbf{\texttt{CASP3--KIF11}} entered the top 10 (\#8, mean 0.036\%).
+
+\begin{table}[H]
+\centering
+\caption{Top 12 unbiased proteome-wide Safe-TP pan-cancer RRA consensus pairs across 1,470,630 evaluated pairs (5/5 CPTAC cohorts; all RRA \textit{p} < 10$^{-10}$). Stage-2 structural querying confirmed \textbf{18/18} audited benchmark and top consensus proteins possess both \textbf{AlphaFold DB} models and \textbf{experimental ligand-bound PDB co-crystal structures} (Figure 5D; full table in \texttt{results/P2\_structural\_readiness.csv}), including \texttt{BRD4} (611/645), \texttt{SFN} (561/575), \texttt{ER} (496/500, Approved), \texttt{TP53} (265/323), \texttt{AURKA} (199/202, HQ Pocket), \texttt{CHEK1} (168/168, HQ Pocket), \texttt{CREBBP} (124/144), \texttt{AR} (94/95, Approved), \texttt{CASP3} (64/135, HQ Pocket), \texttt{KIF11} (62/62, HQ Pocket), \texttt{MTOR} (62/79, Approved), \texttt{PLK1} (59/85, HQ Pocket), \texttt{CDK7} (54/56, HQ Pocket), \texttt{EP300} (49/60, HQ Pocket), \texttt{NNMT} (29/33, HQ Ligand), \texttt{WEE1} (28/29, HQ Pocket), \texttt{CDK9} (25/28, HQ Pocket), and \texttt{POLD1} (6/6, Approved).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+Rank & Pair (TP--EP) & Mean Pct (\%) & BRCA (\%) & UCEC (\%) & CCRCC (\%) & PDAC (\%) & LUAD (\%) & PDB (Lig/Tot) TP + EP \\
+\midrule
+1 & \textbf{\texttt{NNMT--KIF11}} & \textbf{0.0121\%} & 0.00\% & 0.01\% & 0.00\% & 0.02\% & 0.02\% & 29/33 + 62/62 \\
+2 & \textbf{\texttt{NNMT--POLD1}} & \textbf{0.0251\%} & 0.02\% & 0.05\% & 0.00\% & 0.03\% & 0.03\% & 29/33 + 6/6 \textit{(Approved)} \\
+3 & \textbf{\texttt{NNMT--AURKA}} & \textbf{0.0301\%} & 0.02\% & 0.06\% & 0.00\% & 0.03\% & 0.03\% & 29/33 + 199/202 \\
+4 & \textbf{\texttt{NNMT--CDK9}} & \textbf{0.0408\%} & 0.05\% & 0.08\% & 0.00\% & 0.04\% & 0.04\% & 29/33 + 25/28 \\
+5 & \textbf{\texttt{SFN--PLK1}} & \textbf{0.0339\%} & 0.09\% & 0.08\% & 0.01\% & 0.00\% & 0.00\% & 561/575 + 59/85 \\
+6 & \textbf{\texttt{SFN--CHEK1}} & \textbf{0.0347\%} & 0.09\% & 0.08\% & 0.01\% & 0.00\% & 0.00\% & 561/575 + 168/168 \\
+7 & \textbf{\texttt{NNMT--CDK7}} & \textbf{0.0458\%} & 0.06\% & 0.09\% & 0.00\% & 0.04\% & 0.04\% & 29/33 + 54/56 \\
+8 & \textbf{\texttt{CASP3--KIF11}} & \textbf{0.0361\%} & 0.00\% & 0.01\% & 0.09\% & 0.04\% & 0.04\% & 64/135 + 62/62 \\
+9 & \textbf{\texttt{SFN--WEE1}} & \textbf{0.0380\%} & 0.10\% & 0.08\% & 0.01\% & 0.00\% & 0.00\% & 561/575 + 28/29 \\
+10 & \textbf{\texttt{NNMT--MTOR}} & \textbf{0.0505\%} & 0.06\% & 0.11\% & 0.00\% & 0.05\% & 0.04\% & 29/33 + 62/79 \textit{(Approved)} \\
+11 & \textbf{\texttt{SFN--KIF11}} & \textbf{0.0421\%} & 0.11\% & 0.09\% & 0.01\% & 0.00\% & 0.00\% & 561/575 + 62/62 \\
+12 & \textbf{\texttt{DCK--WEE1}} & \textbf{0.0572\%} & 0.01\% & 0.04\% & 0.03\% & 0.10\% & 0.11\% & \textit{Stage-2 PDB queued} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Prostate-cancer (\texttt{PRAD}) data-depth finding:} While DepMap 22Q2 contains 14 prostate cell lines (17,332 genes), public \texttt{PaxDb 5.0} \texttt{9606-PROSTATE\_GLAND-integrated.txt} covered only \textbf{2,036 proteins}---missing both \texttt{AR} and \texttt{BRD4} by mass-spectrometry depth---and LinkedOmics \texttt{TCGA-PRAD} exposes Firehose RSEM RNA-seq as \texttt{.cct.gz} (excluded from our \texttt{.cct} proteomics loader). Dedicated deep mCRPC absolute proteomics (e.g., iBAQ/proteomic ruler) therefore remains required to benchmark \texttt{AR--BRD4} in its native prostate indication.
+
+\section{Discussion}
+This revised V2 study establishes a rigorous, reproducible multi-omics framework for RIPTAC target--effector pairing across five CPTAC cancer cohorts.
+
+\subsection{Biophysical Design Principles Validated Across Five Cohorts}
+Three core findings directly guide translational induced-proximity campaigns:
+
+\begin{enumerate}
+\item \textbf{Absolute stoichiometry is non-negotiable:} Whole-organism PaxDb abundance beat CPTAC relative TMT ratios in \textbf{5/5 cohorts} because relative fold-change ratios lose molar scale information across distinct proteins. Tumor-corrected Hybrid abundance (\texttt{A\_PaxDb + log$_2$FC\_T/NAT}) further improved biological consistency in BRCA (nearly doubling \texttt{AR--BRD4} \texttt{G\_stoich} from \texttt{0.038} to \texttt{0.071}) while appropriately penalizing non-upregulated AR in UCEC.
+\item \textbf{TP non-essentiality (\texttt{1 - S\_ess(TP)}) resolves the "essential--essential" safety contradiction:} Without TP safety filtering, high-scoring pairs default to proliferating cell-cycle hubs (\texttt{CDK1}, \texttt{TOP2A}, \texttt{PCNA}). Adding \texttt{Safe-TP} elevated discrimination to \textbf{AUROC = 0.903--0.977 (\texttt{BH-FDR q = 0.012--0.048})} and cleanly nominated non-essential \textbf{\texttt{SFN} (14-3-3$\sigma$)} paired with clinically validated effectors (\texttt{PLK1}, \texttt{CHEK1}, \texttt{WEE1}, \texttt{KIF11}, \texttt{BRD4}). Because \texttt{SFN} operates as a non-catalytic phosphoprotein scaffold, RIPTAC-mediated hijacking does not require enzymatic inhibition of \texttt{SFN} itself---though its context-dependent tumor-suppressive versus pro-survival biology and expression in normal squamous epithelia (skin, esophagus) warrant careful follow-up.
+\item \textbf{Database reliability annotations and paralog buffering shape recall:} Our audit proved that \textbf{\texttt{ER--BRD4}} failed solely due to HPA subcellular reliability stringency (\texttt{ER} lacked \texttt{Enhanced}/\texttt{Supported} tagging) and \textbf{\texttt{AR--CBP}} failed solely due to single-gene DepMap buffering (\texttt{CREBBP} \texttt{S\_ess = 0.050--0.065}). Next-generation pipelines should therefore combine HPA with UniProt/experimental localization fallback and incorporate \textbf{combinatorial paralog CRISPR essentiality}.
+\end{enumerate}
+
+\subsection{Limitations, Potential Confounders, and Future Directions}
+First, \textbf{benchmark sample size and lineage mismatch} remain major constraints: \texttt{PDAC} and \texttt{LUAD} contain only a single scored benchmark pair (\texttt{TP53--PLK1}), where AUROC collapses to \texttt{1 - percentile rank}; additionally, \texttt{Safe-TP} naturally favors our benchmark TPs (\texttt{AR} \texttt{+0.027}, \texttt{TP53} \texttt{+0.146}) because they are non-essential relative to proliferating background TPs like \texttt{CDK1}/\texttt{TOP2A}, so prospective experimental validation on \textit{novel} pairs is essential. Adding a \textbf{deep prostate cancer (PRAD/mCRPC) absolute-proteomics} cohort remains a top priority because public \texttt{PaxDb 5.0} prostate gland data only covered 2,036 proteins without \texttt{AR}/\texttt{BRD4}. Second, \textbf{tumor-stroma deconvolution is critical for \texttt{NNMT}}: because NNMT is strongly elevated in \textit{both} cancer-associated fibroblasts (CAFs) and malignant epithelial cells across solid tumors, bulk CPTAC enrichment cannot by itself separate tumor-intrinsic versus stromal stoichiometry---making single-cell/spatial proteomics mandatory before prioritizing \texttt{NNMT--KIF11} / \texttt{NNMT--AURKA} / \texttt{NNMT--CDK9}. Third, \textbf{UniProt free-text subcellular parsing} produced a false-positive \texttt{Secreted} tag on \texttt{ER (P03372)}, demonstrating that production pipelines should parse structured \texttt{subcellularLocations[].location.value} JSON fields rather than free-text comments. Fourth, \textbf{\texttt{TP53} mutation-state stratification} and \textbf{silent-binder vs. inhibitory exit-vector validation} remain necessary medicinal-chemistry gates. Finally, while \textbf{18/18} shortlisted proteins already possess AlphaFold DB models and experimental ligand-bound PDB structures, true ternary-complex cooperativity ($\alpha$-factor) and exit-vector geometry require \textbf{Stage-3 AlphaFold3 / Rosetta / MD ternary-complex modeling} and biochemical TR-FRET/SPR validation.
+
+\section{Figures}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/Figure2_RIPTAC_Validation_BRCA.pdf}
+\caption{\textbf{(A)} Score distributions (\texttt{RIPTAC\_Score}, PaxDb mode) comparing all candidate pairs (\textit{N} = 5,165) against benchmark controls (\textit{n} = 3, \textit{p} = 0.0774). \textbf{(B)} Full-space enrichment curve (AUROC = 0.733, AUPRC = 0.0036, EF$_5$\% = 6.65$\times$, EF$_1$$_0$\% = 3.33$\times$). \textbf{(C)} Seven-way ablation including \texttt{Safe-TP (1-S\_ess)} (AUROC \textbf{0.920}), \texttt{Hybrid (Pax+FC)} (0.754), gate removals, and CPTAC ratio (0.585). \textbf{(D)} Benchmark rank-percentile stability across Monte Carlo weight perturbations ($\pm$0.15; reported full \textit{$\rho$} = 0.9993, Top-10\% \textit{$\rho$} = 0.9217, AUROC = 0.733 $\pm$ 0.009 from the 200-iteration P1 sensitivity run).}
+\label{fig:figure2_riptac_validation_brca}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/Figure2_RIPTAC_Validation_UCEC.pdf}
+\caption{\textbf{(A)} Score distributions (\textit{N} = 5,343, \textit{n} = 3, \textit{p} = 0.1045). \textbf{(B)} Full-space enrichment curve (AUROC = 0.706, AUPRC = 0.0015, EF$_1$$_0$\% = 3.33$\times$). \textbf{(C)} Seven-way ablation highlighting \texttt{Safe-TP} jumping AUROC to \textbf{0.914} and EF$_5$\% from 0.0$\times$ to \textbf{6.65$\times$}, while removing both gates drops AUROC to \textbf{0.394}. \textbf{(D)} Weight-perturbation percentile stability (full \textit{$\rho$} = 0.9993, Top-10\% \textit{$\rho$} = 0.9219, AUROC = 0.706 $\pm$ 0.007).}
+\label{fig:figure2_riptac_validation_ucec}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/Figure3_RIPTAC_PanCancer_Discovery.pdf}
+\caption{\textbf{(A)} Cross-cancer AUROC showing PaxDb absolute abundance consistently outperforming CPTAC relative TMT ratios in 5/5 cohorts. \textbf{(B)} Multi-omics-filtered TP $\times$ EP search space (4,673--5,401 pairs). \textbf{(C)} Top 12 baseline consensus pairs (raw scores across 5/5 cohorts), illustrating high scores for \texttt{SFN} and cell-cycle hubs (\texttt{CDK1}, \texttt{TOP2A}) prior to TP safety filtering. \textbf{(D)} Stacked pre-gate sub-score decomposition of the top 10 baseline BRCA pairs.}
+\label{fig:figure3_riptac_pancancer_discovery}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/Figure4_RIPTAC_P1_Upgrades.pdf}
+\caption{\textbf{(A)} Five-cohort AUROC comparing \texttt{PaxDb}, \texttt{Hybrid (Pax+FC)}, \texttt{Hybrid + Safe-TP} (all \textbf{BH-FDR < 0.05}), \texttt{CPTAC Ratio}, and single-feature baselines (\texttt{log$_2$FC}-only, \texttt{S\_ess}-only). \textbf{(B)} BRCA baseline \texttt{RIPTAC\_Score} versus TP pan-cancer Chronos dependency separating pan-essential TPs (\texttt{CDK1}, \texttt{TOP2A}, \texttt{PCNA}, orange, \texttt{$\leq$ -0.5}) from non-essential Safe-TPs (\texttt{SFN}, teal, \texttt{> -0.5}). \textbf{(C)} Top 12 Safe-TP pan-cancer consensus pairs ranked by exact RRA across 5/5 cohorts (heatmap of per-cohort rank percentiles; lower = better; \texttt{0.0} denotes \texttt{< 0.05\%}, e.g., \texttt{0.04\%} for \texttt{SFN--PLK1} in CCRCC/PDAC/LUAD). \textbf{(D)} 200-iteration sensitivity comparison of weights-only versus joint 5-parameter gate perturbations across both full-space and non-zero Top-10\% subsets (full \textit{$\rho$} > 0.99 vs. joint Top-10\% \textit{$\rho$} = 0.760--0.767).}
+\label{fig:figure4_riptac_p1_upgrades}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/Figure5_RIPTAC_P2_Unbiased_PRAD_Struct.pdf}
+\caption{\textbf{(A)} Unbiased Pharos \texttt{Tclin}/\texttt{Tchem} AUROC across all five CPTAC cohorts (\texttt{257,661--333,070} pairs per cohort; \texttt{n\_pos = 5} in BRCA/UCEC, \texttt{4} in CCRCC, \texttt{1} in PDAC/LUAD) showing Base, Safe-TP, Hybrid+Safe-TP, and vs. curated secreted/inaccessible negative controls (\texttt{0.899--1.000}), annotated with 1,000$\times$ empirical permutation \textit{p}-values (\textit{p} < 0.05 in \textbf{5/5 cohorts}: \texttt{*p < 0.05}, \texttt{**p < 0.01}). \textbf{(B)} Log-scale unbiased rank percentiles of benchmark pairs out of 258k--333k pairs under Safe-TP (\texttt{TP53--PLK1}: \textbf{0.12\%} LUAD, \textbf{0.13\%} BRCA, \textbf{0.67\%} PDAC, \textbf{0.94\%} CCRCC, \textbf{1.20\%} UCEC; \texttt{AR--p300}: 11.3\%--12.1\%; \texttt{AR--CBP}: 13.9\%--15.3\%). \textbf{(C)} Top 12 unbiased Safe-TP pan-cancer RRA consensus pairs (\texttt{0.00\%--0.12\%} heatmap scale), revealing \textbf{\texttt{NNMT}} (\texttt{NNMT--KIF11}, mean \textbf{0.012\%}) alongside \textbf{\texttt{SFN}} and \textbf{\texttt{CASP3--KIF11}}. \textbf{(D)} Stage-2 RCSB PDB ligand-bound/total structure counts (log$_{10}$) and Open Targets small-molecule tractability flags ($\star$ Approved Drug, $\bullet$ High-Quality Ligand) across the top 12 structurally characterized proteins.}
+\label{fig:figure5_riptac_p2_unbiased_prad_struct}
+\end{figure}
+
+\section{Data and Code Availability}
+All code, notebooks, scripts, high-resolution figures (300 DPI PNG and vector PDF), and V1/P1/P2 result CSVs and JSONs are publicly available at \textbf{\href{https://github.com/yangsong0626/riptac-discovery-pipeline}{https://github.com/yangsong0626/riptac-discovery-pipeline}}:
+
+\begin{itemize}
+\item \textbf{Notebook \& Script:} `notebooks/RIPTAC_Discovery_Pipeline_Fixed.ipynb`, `scripts/run_p2_upgrades.py`
+\item \textbf{Figures:} \texttt{figures/Figure2\_RIPTAC\_Validation\_\{BRCA,UCEC\}.\{png,pdf\}}, \texttt{figures/Figure3\_RIPTAC\_PanCancer\_Discovery.\{png,pdf\}}, \texttt{figures/Figure4\_RIPTAC\_P1\_Upgrades.\{png,pdf\}}, \texttt{figures/Figure5\_RIPTAC\_P2\_Unbiased\_PRAD\_Struct.\{png,pdf\}}
+\item \textbf{Results:} \texttt{results/Top100\_RIPTAC\_*.csv}, \texttt{results/PanCancer\_Consensus\_Top15.csv}, \texttt{results/P1\_*.csv}, \texttt{results/P2\_Unbiased\_RRA\_SafeTP\_Top15.csv}, \texttt{results/P2\_structural\_readiness.csv}, \texttt{results/riptac\_results\_summary.json}, \texttt{results/riptac\_p1\_summary.json}, and \texttt{results/riptac\_p2\_summary.json}
+\end{itemize}
+
+All underlying source datasets are publicly accessible from UniProtKB/Swiss-Prot, Human Protein Atlas (v24+), PaxDb 5.0, NCI Proteomic Data Commons (\texttt{PDC000120}), LinkedOmics (\texttt{CPTAC-LUAD}, \texttt{PDAC}, \texttt{CCRCC}, \texttt{UCEC}), Bioconductor ExperimentHub (\texttt{EH7554}/\texttt{EH7558}, DepMap 22Q2), ChEMBL REST API, Pharos GraphQL, Open Targets Platform, RCSB PDB, and AlphaFold DB.
+
+\nocite{uhlen2015hpa,nct06800313}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}

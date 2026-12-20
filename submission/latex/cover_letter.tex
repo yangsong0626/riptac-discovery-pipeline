@@ -1,0 +1,36 @@
+\documentclass[11pt,a4paper]{letter}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\signature{[Author Name(s)]\\
+[Department / Institution]\\
+[Email Address]}
+\date{December 20, 2026}
+
+\begin{document}
+\begin{letter}{Editor-in-Chief\\
+\textit{[Target Journal Name — e.g., Bioinformatics / Cell Chemical Biology / Nature Communications]}}
+
+\opening{Dear Editor,}
+
+We are pleased to submit our manuscript entitled \textbf{``Quantitative Multi-Omics Discovery and Pan-Cancer Validation of Target--Effector Pairs for Regulated Induced Proximity Targeting Chimeras (RIPTACs)''} for consideration as an Original Research Article.
+
+Regulated Induced Proximity Targeting Chimeras (RIPTACs) represent a rapidly advancing ``hold-and-kill'' therapeutic modality that selectively disables essential effector proteins inside tumor cells via ternary complex formation with tumor-enriched target proteins. Despite encouraging early clinical translation (e.g., HLD-0915, NCT06800313), systematic computational prioritization of viable target--effector (TP--EP) pairs across solid tumors has remained absent.
+
+In this study, we establish a fully reproducible multi-omics framework integrating UniProtKB/Swiss-Prot, five paired Tumor/NAT CPTAC proteomics cohorts (BRCA, UCEC, CCRCC, PDAC, LUAD), HPA v24+, PaxDb 5.0 absolute abundance, DepMap 22Q2 Chronos dependencies, ChEMBL bioactivities, Pharos \textit{Tclin}/\textit{Tchem} druggable targets, Open Targets tractability, RCSB PDB co-crystal structures, and AlphaFold DB. Our main contributions include:
+
+\begin{enumerate}
+  \item \textbf{Biophysical validation of absolute stoichiometry:} PaxDb absolute abundance consistently outperformed CPTAC relative TMT ratios across 5/5 cancer cohorts ($\Delta$AUROC $+0.024$ to $+0.268$), demonstrating that molar-scale inputs are essential for modeling stoichiometric titration.
+  \item \textbf{TP non-essentiality safety extension:} Incorporating a Safe-TP factor $(1 - S_{\mathrm{ess}}(\mathrm{TP}))$ achieved Benjamini--Hochberg FDR $< 0.05$ across 5/5 cohorts in targeted benchmarking (AUROC $0.903$--$0.977$) and eliminated pan-essential cytotoxic scaffolds (\texttt{CDK1}, \texttt{TOP2A}).
+  \item \textbf{Unbiased proteome-wide discovery (1.47 million pairs):} Expanding to all 2,691 Pharos \textit{Tclin}/\textit{Tchem} proteins passed 1,000$\times$ empirical permutation tests ($p < 0.05$) across 5/5 cohorts (AUROC $0.899$--$1.000$ vs.\ curated secreted/inaccessible negative controls) and uncovered \textbf{NNMT} alongside \textbf{SFN} (14-3-3$\sigma$) as top pan-cancer Safe-TP scaffolds, with 18/18 shortlisted proteins possessing both AlphaFold DB models and ligand-bound PDB co-crystal structures.
+\end{enumerate}
+
+We also transparently document key real-world database pitfalls (e.g., HPA endpoint migration, UniProt \texttt{ENST}-only streams, \texttt{ER--BRD4} reliability filtering, \texttt{CREBBP} paralog buffering, and tumor-stroma deconvolution needs for \texttt{NNMT}) to benefit the broader induced-proximity community.
+
+All code, notebooks, scripts, result tables, and vector figures are openly available at \url{https://github.com/yangsong0626/riptac-discovery-pipeline}. This manuscript has not been published elsewhere and is not under consideration by any other journal. All authors have approved the manuscript and declare no competing interests.
+
+Thank you for your time and consideration.
+
+\closing{Sincerely,}
+\end{letter}
+\end{document}

@@ -14,11 +14,18 @@ riptac-discovery-pipeline/
 ├── scripts/
 │   └── run_p2_upgrades.py                        # P2 unbiased Pharos (1.47M pairs), neg controls, permutation null & PDB/OT
 ├── figures/
+│   ├── Figure1_RIPTAC_Pipeline.{png,pdf}
 │   ├── Figure2_RIPTAC_Validation_BRCA.{png,pdf}
 │   ├── Figure2_RIPTAC_Validation_UCEC.{png,pdf}
 │   ├── Figure3_RIPTAC_PanCancer_Discovery.{png,pdf}
 │   ├── Figure4_RIPTAC_P1_Upgrades.{png,pdf}
 │   └── Figure5_RIPTAC_P2_Unbiased_PRAD_Struct.{png,pdf}
+├── submission/
+│   ├── RIPTAC_LaTeX_Overleaf_Submission.zip      # Ready-to-upload Overleaf package (main.tex + refs.bib + cover_letter.tex + 6 vector PDFs)
+│   ├── latex/                                    # Unpacked pure-ASCII LaTeX source & BibTeX (18 verified refs)
+│   └── word/
+│       ├── RIPTAC_Manuscript_V3.docx             # Styled Word manuscript (6 embedded 300 DPI figs + Tables 1–8)
+│       └── Cover_Letter.docx                     # Editable Word cover letter template
 └── results/
     ├── Top100_RIPTAC_{BRCA,UCEC,CCRCC,PDAC,LUAD}.csv
     ├── PanCancer_Consensus_Top15.csv

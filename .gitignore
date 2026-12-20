@@ -1,0 +1,17 @@
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+
+# Large raw downloaded databases
+*.rda
+*.zip
+*.gz
+*.tsv
+*.cct
+*.tsi
+*.sqlite3
+CRISPRGeneEffect.csv
+Model.csv
+paxdb_9606_integrated.txt

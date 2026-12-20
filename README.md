@@ -11,11 +11,17 @@ riptac-discovery-pipeline/
 ├── RIPTAC_Manuscript.md                          # Complete manuscript draft (with Mermaid pipeline diagram, Tables 1–5, & verified refs)
 ├── notebooks/
 │   └── RIPTAC_Discovery_Pipeline_Fixed.ipynb     # Bug-free, fully automated Colab notebook (5 CPTAC cohorts + Figures 2 & 3)
-├── figures/                                      # Placeholder for exported Figure2/Figure3 PNG & PDF from Google Drive
-└── results/                                      # Placeholder for Top100 CSVs, PanCancer_Consensus_Top15.csv & summary JSON
+├── figures/
+│   ├── Figure2_RIPTAC_Validation_BRCA.{png,pdf}
+│   ├── Figure2_RIPTAC_Validation_UCEC.{png,pdf}
+│   └── Figure3_RIPTAC_PanCancer_Discovery.{png,pdf}
+└── results/
+    ├── Top100_RIPTAC_{BRCA,UCEC,CCRCC,PDAC,LUAD}.csv
+    ├── PanCancer_Consensus_Top15.csv
+    └── riptac_results_summary.json
 ```
 
-> **Note:** Exported high-resolution figures (`Figure2_RIPTAC_Validation_{UCEC,BRCA}.{png,pdf}`, `Figure3_RIPTAC_PanCancer_Discovery.{png,pdf}`) and tabular outputs (`Top100_RIPTAC_*.csv`, `PanCancer_Consensus_Top15.csv`, `riptac_results_summary.json`) generated during execution are stored in `/MyDrive/RIPTAC_Data/` and can be dropped directly into `figures/` and `results/`.
+![Pan-Cancer Benchmark & Discovery](figures/Figure3_RIPTAC_PanCancer_Discovery.png)
 
 ## Key Results Summary
 

@@ -1,0 +1,1467 @@
+{
+  "chembl_checked": 556,
+  "chembl_liganded": 171,
+  "cohorts": {
+    "BRCA": {
+      "metrics_paxdb": {
+        "N_total": 5165,
+        "N_pos": 3,
+        "AUROC": 0.7331783546429033,
+        "AUPRC": 0.0036147064419375053,
+        "MannWhitney_p": 0.0774088667080432,
+        "EF_1pct": 0.0,
+        "Recall_1pct": 0.0,
+        "EF_5pct": 6.647361647361648,
+        "Recall_5pct": 0.3333333333333333,
+        "EF_10pct": 3.3301096067053515,
+        "Recall_10pct": 0.3333333333333333
+      },
+      "metrics_cptac": {
+        "N_total": 5336,
+        "N_pos": 2,
+        "AUROC": 0.5845519310086239,
+        "AUPRC": 0.0006593457757165455,
+        "MannWhitney_p": 0.3368608374431585,
+        "EF_1pct": 0.0,
+        "Recall_1pct": 0.0,
+        "EF_5pct": 0.0,
+        "Recall_5pct": 0.0,
+        "EF_10pct": 0.0,
+        "Recall_10pct": 0.0
+      },
+      "n_tp": 87,
+      "n_ep": 60,
+      "n_pairs": 5165,
+      "pos_ranks": [
+        {
+          "TP_uniprot_id": "P04637",
+          "TP_symbol": "TP53",
+          "EP_uniprot_id": "P53350",
+          "EP_symbol": "PLK1",
+          "RIPTAC_Score": 0.5398166615009102,
+          "G_loc": 1.0,
+          "G_stoich": 0.9723051559772059,
+          "log2_stoich_ratio": 2.3722822947744118,
+          "TP_S_spec": 0.24245195065548497,
+          "EP_S_ess": 0.9982225866725717,
+          "S_lig": 0.5291502622129182,
+          "rank": 120,
+          "percentile": 2.3233301064859635
+        },
+        {
+          "TP_uniprot_id": "P10275",
+          "TP_symbol": "AR",
+          "EP_uniprot_id": "Q09472",
+          "EP_symbol": "EP300",
+          "RIPTAC_Score": 0.2088613599171903,
+          "G_loc": 1.0,
+          "G_stoich": 0.5483708176545309,
+          "log2_stoich_ratio": 0.12939352171625784,
+          "TP_S_spec": 0.1425357394465114,
+          "EP_S_ess": 0.11777027522472812,
+          "S_lig": 0.9617692030835672,
+          "rank": 1536,
+          "percentile": 29.738625363020326
+        },
+        {
+          "TP_uniprot_id": "P10275",
+          "TP_symbol": "AR",
+          "EP_uniprot_id": "O60885",
+          "EP_symbol": "BRD4",
+          "RIPTAC_Score": 0.013018903169885748,
+          "G_loc": 0.6,
+          "G_stoich": 0.037835191621692466,
+          "log2_stoich_ratio": -2.157297393114563,
+          "TP_S_spec": 0.1425357394465114,
+          "EP_S_ess": 0.7598224603284184,
+          "S_lig": 0.9617692030835672,
+          "rank": 2482,
+          "percentile": 48.05421103581801
+        }
+      ],
+      "ablation": [
+        {
+          "Model": "Full Model\n(PaxDb)",
+          "AUROC": 0.7331783546429033,
+          "AUPRC": 0.0036147064419375053,
+          "EF_1pct": 0.0,
+          "EF_5pct": 6.647361647361648,
+          "EF_10pct": 3.3301096067053515
+        },
+        {
+          "Model": "No Stoich\nGate",
+          "AUROC": 0.6282448663308795,
+          "AUPRC": 0.0011575237911199752,
+          "EF_1pct": 0.0,
+          "EF_5pct": 0.0,
+          "EF_10pct": 0.0
+        },
+        {
+          "Model": "No Loc\nGate",
+          "AUROC": 0.6206250807180679,
+          "AUPRC": 0.0020456207875372842,
+          "EF_1pct": 0.0,
+          "EF_5pct": 6.647361647361648,
+          "EF_10pct": 3.3301096067053515
+        },
+        {
+          "Model": "No Gates",
+          "AUROC": 0.6029962546816479,
+          "AUPRC": 0.0012056413524659682,
+          "EF_1pct": 0.0,
+          "EF_5pct": 0.0,
+          "EF_10pct": 0.0
+        },
+        {
+          "Model": "CPTAC Abund\n(instead PaxDb)",
+          "AUROC": 0.5845519310086239,
+          "AUPRC": 0.0006593457757165455,
+          "EF_1pct": 0.0,
+          "EF_5pct": 0.0,
+          "EF_10pct": 0.0
+        }
+      ],
+      "sensitivity_global": {
+        "Mean_Spearman_rho": 0.9992415376856124,
+        "Min_Spearman_rho": 0.9969844530725289,
+        "Mean_Perturbed_AUROC": 0.7343122820612166,
+        "Std_Perturbed_AUROC": 0.00904982500404703
+      },
+      "sensitivity_pairs": [
+        {
+          "Pair": "AR\u2013BRD4",
+          "Median_Pct": 48.025169409486935,
+          "IQR_Pct": 0.23717328170377527,
+          "Worst_Pct": 48.46079380445305,
+          "Top5pct_Rate": 0.0
+        },
+        {
+          "Pair": "AR\u2013p300",
+          "Median_Pct": 29.670861568247823,
+          "IQR_Pct": 4.1819941916747325,
+          "Worst_Pct": 35.14036786060019,
+          "Top5pct_Rate": 0.0
+        },
+        {
+          "Pair": "p53\u2013PLK1",
+          "Median_Pct": 2.245885769603098,
+          "IQR_Pct": 2.1393998063891577,
+          "Worst_Pct": 5.517909002904163,
+          "Top5pct_Rate": 97.0
+        }
+      ]
+    },
+    "UCEC": {
+      "metrics_paxdb": {
+        "N_total": 5343,
+        "N_pos": 3,
+        "AUROC": 0.7059300873907616,
+        "AUPRC": 0.0015203311059973994,
+        "MannWhitney_p": 0.10445736204749545,
+        "EF_1pct": 0.0,
+        "Recall_1pct": 0.0,
+        "EF_5pct": 0.0,
+        "Recall_5pct": 0.0,
+        "EF_10pct": 3.3289719626168224,
+        "Recall_10pct": 0.3333333333333333
+      },
+      "metrics_cptac": {
+        "N_total": 5700,
+        "N_pos": 3,
+        "AUROC": 0.469954947048154,
+        "AUPRC": 0.0006392557009316576,
+        "MannWhitney_p": 0.5727568496754109,
+        "EF_1pct": 0.0,
+        "Recall_1pct": 0.0,
+        "EF_5pct": 0.0,
+        "Recall_5pct": 0.0,
+        "EF_10pct": 0.0,
+        "Recall_10pct": 0.0
+      },
+      "n_tp": 90,
+      "n_ep": 60,
+      "n_pairs": 5343,
+      "pos_ranks": [
+        {
+          "TP_uniprot_id": "P04637",
+          "TP_symbol": "TP53",
+          "EP_uniprot_id": "P53350",
+          "EP_symbol": "PLK1",
+          "RIPTAC_Score": 0.4597449460199531,
+          "G_loc": 1.0,
+          "G_stoich": 0.9723051559772059,
+          "log2_stoich_ratio": 2.3722822947744118,
+          "TP_S_spec": 0.03654666666666664,
+          "EP_S_ess": 0.9982547858406915,
+          "S_lig": 0.5291502622129182,
+          "rank": 450,
+          "percentile": 8.422234699606962
+        },
+        {
+          "TP_uniprot_id": "P10275",
+          "TP_symbol": "AR",
+          "EP_uniprot_id": "Q09472",
+          "EP_symbol": "EP300",
+          "RIPTAC_Score": 0.1782400971558098,
+          "G_loc": 1.0,
+          "G_stoich": 0.5483708176545309,
+          "log2_stoich_ratio": 0.12939352171625784,
+          "TP_S_spec": 0.0,
+          "EP_S_ess": 0.12168315808918208,
+          "S_lig": 0.9617692030835672,
+          "rank": 1729,
+          "percentile": 32.360097323600975
+        },
+        {
+          "TP_uniprot_id": "P10275",
+          "TP_symbol": "AR",
+          "EP_uniprot_id": "O60885",
+          "EP_symbol": "BRD4",
+          "RIPTAC_Score": 0.011610356386307403,
+          "G_loc": 0.6,
+          "G_stoich": 0.037835191621692466,
+          "log2_stoich_ratio": -2.157297393114563,
+          "TP_S_spec": 0.0,
+          "EP_S_ess": 0.7430452080306716,
+          "S_lig": 0.9617692030835672,
+          "rank": 2538,
+          "percentile": 47.50140370578327
+        }
+      ],
+      "ablation": [
+        {
+          "Model": "Full Model\n(PaxDb)",
+          "AUROC": 0.7059300873907616,
+          "AUPRC": 0.0015203311059973994,
+          "EF_1pct": 0.0,
+          "EF_5pct": 0.0,
+          "EF_10pct": 3.3289719626168224
+        },
+        {
+          "Model": "No Stoich\nGate",
+          "AUROC": 0.5244694132334582,
+          "AUPRC": 0.0007586054815763617,
+          "EF_1pct": 0.0,
+          "EF_5pct": 0.0,
+          "EF_10pct": 0.0
+        },
+        {
+          "Model": "No Loc\nGate",
+          "AUROC": 0.5797752808988764,
+          "AUPRC": 0.0009795857877471265,
+          "EF_1pct": 0.0,
+          "EF_5pct": 0.0,
+          "EF_10pct": 0.0
+        },
+        {
+          "Model": "No Gates",
+          "AUROC": 0.39438202247191007,
+          "AUPRC": 0.0006014310145506766,
+          "EF_1pct": 0.0,
+          "EF_5pct": 0.0,
+          "EF_10pct": 0.0
+        },
+        {
+          "Model": "CPTAC Abund\n(instead PaxDb)",
+          "AUROC": 0.469954947048154,
+          "AUPRC": 0.0006392557009316576,
+          "EF_1pct": 0.0,
+          "EF_5pct": 0.0,
+          "EF_10pct": 0.0
+        }
+      ],
+      "sensitivity_global": {
+        "Mean_Spearman_rho": 0.9992017661992488,
+        "Min_Spearman_rho": 0.9969646249319764,
+        "Mean_Perturbed_AUROC": 0.7057578027465666,
+        "Std_Perturbed_AUROC": 0.00723400976221856
+      },
+      "sensitivity_pairs": [
+        {
+          "Pair": "AR\u2013BRD4",
+          "Median_Pct": 47.557551937113985,
+          "IQR_Pct": 0.31817331087403744,
+          "Worst_Pct": 47.85700917087779,
+          "Top5pct_Rate": 0.0
+        },
+        {
+          "Pair": "AR\u2013p300",
+          "Median_Pct": 32.491109863372635,
+          "IQR_Pct": 3.6449560172187887,
+          "Worst_Pct": 36.36533782519184,
+          "Top5pct_Rate": 0.0
+        },
+        {
+          "Pair": "p53\u2013PLK1",
+          "Median_Pct": 8.618753509264458,
+          "IQR_Pct": 1.469212053153658,
+          "Worst_Pct": 11.341942728804042,
+          "Top5pct_Rate": 0.0
+        }
+      ]
+    },
+    "CCRCC": {
+      "metrics_paxdb": {
+        "N_total": 5401,
+        "N_pos": 3,
+        "AUROC": 0.716561689514635,
+        "AUPRC": 0.0017061456617352261,
+        "MannWhitney_p": 0.09327432150467502,
+        "EF_1pct": 0.0,
+        "Recall_1pct": 0.0,
+        "EF_5pct": 0.0,
+        "Recall_5pct": 0.0,
+        "EF_10pct": 3.3277880468268637,
+        "Recall_10pct": 0.3333333333333333
+      },
+      "metrics_cptac": {
+        "N_total": 5952,
+        "N_pos": 3,
+        "AUROC": 0.6373059898022077,
+        "AUPRC": 0.001268495468309585,
+        "MannWhitney_p": 0.2015071093439777,
+        "EF_1pct": 0.0,
+        "Recall_1pct": 0.0,
+        "EF_5pct": 0.0,
+        "Recall_5pct": 0.0,
+        "EF_10pct": 3.3288590604026846,
+        "Recall_10pct": 0.3333333333333333
+      },
+      "n_tp": 91,
+      "n_ep": 60,
+      "n_pairs": 5401,
+      "pos_ranks": [
+        {
+          "TP_uniprot_id": "P04637",
+          "TP_symbol": "TP53",
+          "EP_uniprot_id": "P53350",
+          "EP_symbol": "PLK1",
+          "RIPTAC_Score": 0.48004216804680544,
+          "G_loc": 1.0,
+          "G_stoich": 0.9723051559772059,
+          "log2_stoich_ratio": 2.3722822947744118,
+          "TP_S_spec": 0.0891576286972152,
+          "EP_S_ess": 0.9976913761970329,
+          "S_lig": 0.5291502622129182,
+          "rank": 363,
+          "percentile": 6.720977596741344
+        },
+        {
+          "TP_uniprot_id": "P10275",
+          "TP_symbol": "AR",
+          "EP_uniprot_id": "Q09472",
+          "EP_symbol": "EP300",
+          "RIPTAC_Score": 0.1858074889011655,
+          "G_loc": 1.0,
+          "G_stoich": 0.5483708176545309,
+          "log2_stoich_ratio": 0.12939352171625784,
+          "TP_S_spec": 0.0494177784898926,
+          "EP_S_ess": 0.10179202367087206,
+          "S_lig": 0.9617692030835672,
+          "rank": 1688,
+          "percentile": 31.253471579337162
+        },
+        {
+          "TP_uniprot_id": "P10275",
+          "TP_symbol": "AR",
+          "EP_uniprot_id": "O60885",
+          "EP_symbol": "BRD4",
+          "RIPTAC_Score": 0.011915495308095471,
+          "G_loc": 0.6,
+          "G_stoich": 0.037835191621692466,
+          "log2_stoich_ratio": -2.157297393114563,
+          "TP_S_spec": 0.0494177784898926,
+          "EP_S_ess": 0.7219601134781725,
+          "S_lig": 0.9617692030835672,
+          "rank": 2545,
+          "percentile": 47.12090353638215
+        }
+      ]
+    },
+    "PDAC": {
+      "metrics_paxdb": {
+        "N_total": 5311,
+        "N_pos": 1,
+        "AUROC": 0.939924670433145,
+        "AUPRC": 0.003125,
+        "MannWhitney_p": 0.06048715044984049,
+        "EF_1pct": 0.0,
+        "Recall_1pct": 0.0,
+        "EF_5pct": 0.0,
+        "Recall_5pct": 0.0,
+        "EF_10pct": 9.983082706766917,
+        "Recall_10pct": 1.0
+      },
+      "metrics_cptac": {
+        "N_total": 5856,
+        "N_pos": 1,
+        "AUROC": 0.9159692570452604,
+        "AUPRC": 0.002028397565922921,
+        "MannWhitney_p": 0.0715933503952688,
+        "EF_1pct": 0.0,
+        "Recall_1pct": 0.0,
+        "EF_5pct": 0.0,
+        "Recall_5pct": 0.0,
+        "EF_10pct": 9.993174061433447,
+        "Recall_10pct": 1.0
+      },
+      "n_tp": 91,
+      "n_ep": 59,
+      "n_pairs": 5311,
+      "pos_ranks": [
+        {
+          "TP_uniprot_id": "P04637",
+          "TP_symbol": "TP53",
+          "EP_uniprot_id": "P53350",
+          "EP_symbol": "PLK1",
+          "RIPTAC_Score": 0.4893403079208433,
+          "G_loc": 1.0,
+          "G_stoich": 0.9723051559772059,
+          "log2_stoich_ratio": 2.3722822947744118,
+          "TP_S_spec": 0.11272049668053323,
+          "EP_S_ess": 0.9981508364165526,
+          "S_lig": 0.5291502622129182,
+          "rank": 320,
+          "percentile": 6.025230653360949
+        }
+      ]
+    },
+    "LUAD": {
+      "metrics_paxdb": {
+        "N_total": 4673,
+        "N_pos": 1,
+        "AUROC": 0.9717465753424658,
+        "AUPRC": 0.007518796992481203,
+        "MannWhitney_p": 0.047646019561850515,
+        "EF_1pct": 0.0,
+        "Recall_1pct": 0.0,
+        "EF_5pct": 19.970085470085472,
+        "Recall_5pct": 1.0,
+        "EF_10pct": 9.985042735042736,
+        "Recall_10pct": 1.0
+      },
+      "metrics_cptac": {
+        "N_total": 4250,
+        "N_pos": 1,
+        "AUROC": 0.7039303365497764,
+        "AUPRC": 0.0007942811755361397,
+        "MannWhitney_p": 0.23526634983309147,
+        "EF_1pct": 0.0,
+        "Recall_1pct": 0.0,
+        "EF_5pct": 0.0,
+        "Recall_5pct": 0.0,
+        "EF_10pct": 0.0,
+        "Recall_10pct": 0.0
+      },
+      "n_tp": 80,
+      "n_ep": 59,
+      "n_pairs": 4673,
+      "pos_ranks": [
+        {
+          "TP_uniprot_id": "P04637",
+          "TP_symbol": "TP53",
+          "EP_uniprot_id": "P53350",
+          "EP_symbol": "PLK1",
+          "RIPTAC_Score": 0.6061788709204989,
+          "G_loc": 1.0,
+          "G_stoich": 0.9723051559772059,
+          "log2_stoich_ratio": 2.3722822947744118,
+          "TP_S_spec": 0.4130833333333334,
+          "EP_S_ess": 0.9982222443928959,
+          "S_lig": 0.5291502622129182,
+          "rank": 133,
+          "percentile": 2.8461373849775304
+        }
+      ]
+    }
+  },
+  "top15": {
+    "BRCA": [
+      {
+        "TP_symbol": "CDK1",
+        "EP_symbol": "PLK1",
+        "RIPTAC_Score": 0.6949268845428842,
+        "G_loc": 1.0,
+        "G_stoich": 0.9981512005998573,
+        "TP_S_spec": 0.2418681716230861,
+        "EP_S_ess": 0.9982225866725717,
+        "S_lig": 1.0
+      },
+      {
+        "TP_symbol": "CDK1",
+        "EP_symbol": "CHEK1",
+        "RIPTAC_Score": 0.6942533027866246,
+        "G_loc": 1.0,
+        "G_stoich": 0.9978261859240187,
+        "TP_S_spec": 0.2418681716230861,
+        "EP_S_ess": 0.9967283318596827,
+        "S_lig": 1.0
+      },
+      {
+        "TP_symbol": "CDK1",
+        "EP_symbol": "WEE1",
+        "RIPTAC_Score": 0.6927136526950367,
+        "G_loc": 1.0,
+        "G_stoich": 0.9995941737201224,
+        "TP_S_spec": 0.2418681716230861,
+        "EP_S_ess": 0.9975425716163929,
+        "S_lig": 0.9899494936611666
+      },
+      {
+        "TP_symbol": "CDK1",
+        "EP_symbol": "KIF11",
+        "RIPTAC_Score": 0.6859043549030219,
+        "G_loc": 1.0,
+        "G_stoich": 0.991202217086861,
+        "TP_S_spec": 0.2418681716230861,
+        "EP_S_ess": 0.9979961363562129,
+        "S_lig": 0.9861541461658011
+      },
+      {
+        "TP_symbol": "TOP2A",
+        "EP_symbol": "WEE1",
+        "RIPTAC_Score": 0.6582743456368403,
+        "G_loc": 1.0,
+        "G_stoich": 0.9962695516540815,
+        "TP_S_spec": 0.16122894876474556,
+        "EP_S_ess": 0.9975425716163929,
+        "S_lig": 0.9899494936611666
+      },
+      {
+        "TP_symbol": "TOP2A",
+        "EP_symbol": "PLK1",
+        "RIPTAC_Score": 0.6528065374429347,
+        "G_loc": 1.0,
+        "G_stoich": 0.9832040398735425,
+        "TP_S_spec": 0.16122894876474556,
+        "EP_S_ess": 0.9982225866725717,
+        "S_lig": 1.0
+      },
+      {
+        "TP_symbol": "TOP2A",
+        "EP_symbol": "CHEK1",
+        "RIPTAC_Score": 0.650441054701367,
+        "G_loc": 1.0,
+        "G_stoich": 0.9803032014511731,
+        "TP_S_spec": 0.16122894876474556,
+        "EP_S_ess": 0.9967283318596827,
+        "S_lig": 1.0
+      },
+      {
+        "TP_symbol": "PCNA",
+        "EP_symbol": "PLK1",
+        "RIPTAC_Score": 0.6362108013954507,
+        "G_loc": 1.0,
+        "G_stoich": 0.9998215096996621,
+        "TP_S_spec": 0.1926249549697248,
+        "EP_S_ess": 0.9982225866725717,
+        "S_lig": 0.8660254037844386
+      },
+      {
+        "TP_symbol": "PCNA",
+        "EP_symbol": "CHEK1",
+        "RIPTAC_Score": 0.6357426130574269,
+        "G_loc": 1.0,
+        "G_stoich": 0.9997900697586581,
+        "TP_S_spec": 0.1926249549697248,
+        "EP_S_ess": 0.9967283318596827,
+        "S_lig": 0.8660254037844386
+      },
+      {
+        "TP_symbol": "PCNA",
+        "EP_symbol": "WEE1",
+        "RIPTAC_Score": 0.6334843879190325,
+        "G_loc": 1.0,
+        "G_stoich": 0.9999608710545485,
+        "TP_S_spec": 0.1926249549697248,
+        "EP_S_ess": 0.9975425716163929,
+        "S_lig": 0.8573214099741123
+      },
+      {
+        "TP_symbol": "SNRNP200",
+        "EP_symbol": "WEE1",
+        "RIPTAC_Score": 0.630804851257898,
+        "G_loc": 1.0,
+        "G_stoich": 0.9984406497381744,
+        "TP_S_spec": 0.19262808863540562,
+        "EP_S_ess": 0.9975425716163929,
+        "S_lig": 0.8515867542417507
+      },
+      {
+        "TP_symbol": "SNRNP200",
+        "EP_symbol": "PLK1",
+        "RIPTAC_Score": 0.6300981797411447,
+        "G_loc": 1.0,
+        "G_stoich": 0.9929251871181864,
+        "TP_S_spec": 0.19262808863540562,
+        "EP_S_ess": 0.9982225866725717,
+        "S_lig": 0.8602325267042626
+      },
+      {
+        "TP_symbol": "SNRNP200",
+        "EP_symbol": "CHEK1",
+        "RIPTAC_Score": 0.6288692236507633,
+        "G_loc": 1.0,
+        "G_stoich": 0.9916891008515243,
+        "TP_S_spec": 0.19262808863540562,
+        "EP_S_ess": 0.9967283318596827,
+        "S_lig": 0.8602325267042626
+      },
+      {
+        "TP_symbol": "PCNA",
+        "EP_symbol": "TOP2A",
+        "RIPTAC_Score": 0.6275337222896675,
+        "G_loc": 1.0,
+        "G_stoich": 0.9896577273204545,
+        "TP_S_spec": 0.1926249549697248,
+        "EP_S_ess": 0.9907802271147375,
+        "S_lig": 0.8660254037844386
+      },
+      {
+        "TP_symbol": "CDK1",
+        "EP_symbol": "TOP2A",
+        "RIPTAC_Score": 0.6260963906648256,
+        "G_loc": 1.0,
+        "G_stoich": 0.9021804441695055,
+        "TP_S_spec": 0.2418681716230861,
+        "EP_S_ess": 0.9907802271147375,
+        "S_lig": 1.0
+      }
+    ],
+    "UCEC": [
+      {
+        "TP_symbol": "TOP2A",
+        "EP_symbol": "WEE1",
+        "RIPTAC_Score": 0.7093145435969358,
+        "G_loc": 1.0,
+        "G_stoich": 0.9962695516540815,
+        "TP_S_spec": 0.2896,
+        "EP_S_ess": 0.9971522157349119,
+        "S_lig": 0.9899494936611666
+      },
+      {
+        "TP_symbol": "CDK1",
+        "EP_symbol": "PLK1",
+        "RIPTAC_Score": 0.7087503381810587,
+        "G_loc": 1.0,
+        "G_stoich": 0.9981512005998573,
+        "TP_S_spec": 0.2764666666666667,
+        "EP_S_ess": 0.9982547858406915,
+        "S_lig": 1.0
+      },
+      {
+        "TP_symbol": "CDK1",
+        "EP_symbol": "CHEK1",
+        "RIPTAC_Score": 0.707582683923408,
+        "G_loc": 1.0,
+        "G_stoich": 0.9978261859240187,
+        "TP_S_spec": 0.2764666666666667,
+        "EP_S_ess": 0.9951250713279195,
+        "S_lig": 1.0
+      },
+      {
+        "TP_symbol": "CDK1",
+        "EP_symbol": "WEE1",
+        "RIPTAC_Score": 0.706430375081614,
+        "G_loc": 1.0,
+        "G_stoich": 0.9995941737201224,
+        "TP_S_spec": 0.2764666666666667,
+        "EP_S_ess": 0.9971522157349119,
+        "S_lig": 0.9899494936611666
+      },
+      {
+        "TP_symbol": "TOP2A",
+        "EP_symbol": "PLK1",
+        "RIPTAC_Score": 0.7033020094195137,
+        "G_loc": 1.0,
+        "G_stoich": 0.9832040398735425,
+        "TP_S_spec": 0.2896,
+        "EP_S_ess": 0.9982547858406915,
+        "S_lig": 1.0
+      },
+      {
+        "TP_symbol": "TOP2A",
+        "EP_symbol": "CHEK1",
+        "RIPTAC_Score": 0.7003065712715818,
+        "G_loc": 1.0,
+        "G_stoich": 0.9803032014511731,
+        "TP_S_spec": 0.2896,
+        "EP_S_ess": 0.9951250713279195,
+        "S_lig": 1.0
+      },
+      {
+        "TP_symbol": "CDK1",
+        "EP_symbol": "KIF11",
+        "RIPTAC_Score": 0.6995971745219328,
+        "G_loc": 1.0,
+        "G_stoich": 0.991202217086861,
+        "TP_S_spec": 0.2764666666666667,
+        "EP_S_ess": 0.9979126606917201,
+        "S_lig": 0.9861541461658011
+      },
+      {
+        "TP_symbol": "S100A9",
+        "EP_symbol": "KIF11",
+        "RIPTAC_Score": 0.6918863178749248,
+        "G_loc": 1.0,
+        "G_stoich": 0.9999387718007267,
+        "TP_S_spec": 0.4584000000000001,
+        "EP_S_ess": 0.9979126606917201,
+        "S_lig": 0.6973162840490676
+      },
+      {
+        "TP_symbol": "S100A9",
+        "EP_symbol": "CDK1",
+        "RIPTAC_Score": 0.6888854044962428,
+        "G_loc": 1.0,
+        "G_stoich": 0.9931485684517108,
+        "TP_S_spec": 0.4584000000000001,
+        "EP_S_ess": 0.9938192738647947,
+        "S_lig": 0.7071067811865476
+      },
+      {
+        "TP_symbol": "PNP",
+        "EP_symbol": "KIF11",
+        "RIPTAC_Score": 0.6781368666173287,
+        "G_loc": 1.0,
+        "G_stoich": 0.9991636715305984,
+        "TP_S_spec": 0.2087111111111111,
+        "EP_S_ess": 0.9979126606917201,
+        "S_lig": 0.9861541461658011
+      },
+      {
+        "TP_symbol": "S100A9",
+        "EP_symbol": "RPS29",
+        "RIPTAC_Score": 0.666041253773201,
+        "G_loc": 1.0,
+        "G_stoich": 0.9975337648014354,
+        "TP_S_spec": 0.4584000000000001,
+        "EP_S_ess": 0.9989997495653219,
+        "S_lig": 0.6154266812545585
+      },
+      {
+        "TP_symbol": "S100A9",
+        "EP_symbol": "SNRNP200",
+        "RIPTAC_Score": 0.664264572127962,
+        "G_loc": 1.0,
+        "G_stoich": 0.9982098723918202,
+        "TP_S_spec": 0.4584000000000001,
+        "EP_S_ess": 0.9987098235324522,
+        "S_lig": 0.6082762530298219
+      },
+      {
+        "TP_symbol": "S100A9",
+        "EP_symbol": "EIF2S1",
+        "RIPTAC_Score": 0.6532947747864777,
+        "G_loc": 1.0,
+        "G_stoich": 0.9782748770900725,
+        "TP_S_spec": 0.4584000000000001,
+        "EP_S_ess": 0.9973551292734949,
+        "S_lig": 0.6174544517614236
+      },
+      {
+        "TP_symbol": "ASNS",
+        "EP_symbol": "KIF11",
+        "RIPTAC_Score": 0.6529625845779252,
+        "G_loc": 1.0,
+        "G_stoich": 0.9764326080381677,
+        "TP_S_spec": 0.22171111111111114,
+        "EP_S_ess": 0.9979126606917201,
+        "S_lig": 0.9355479677707605
+      },
+      {
+        "TP_symbol": "CDK1",
+        "EP_symbol": "TOP2A",
+        "RIPTAC_Score": 0.6377902665792262,
+        "G_loc": 1.0,
+        "G_stoich": 0.9021804441695055,
+        "TP_S_spec": 0.2764666666666667,
+        "EP_S_ess": 0.9878548761271316,
+        "S_lig": 1.0
+      }
+    ],
+    "CCRCC": [
+      {
+        "TP_symbol": "SFN",
+        "EP_symbol": "PLK1",
+        "RIPTAC_Score": 0.7237561341625598,
+        "G_loc": 1.0,
+        "G_stoich": 0.9994510806425597,
+        "TP_S_spec": 0.358553194156666,
+        "EP_S_ess": 0.9976913761970329,
+        "S_lig": 0.9380831519646858
+      },
+      {
+        "TP_symbol": "SFN",
+        "EP_symbol": "CHEK1",
+        "RIPTAC_Score": 0.722774952446124,
+        "G_loc": 1.0,
+        "G_stoich": 0.9993544340886261,
+        "TP_S_spec": 0.358553194156666,
+        "EP_S_ess": 0.9946520982661815,
+        "S_lig": 0.9380831519646858
+      },
+      {
+        "TP_symbol": "SFN",
+        "EP_symbol": "WEE1",
+        "RIPTAC_Score": 0.7213025238585993,
+        "G_loc": 1.0,
+        "G_stoich": 0.9998796301503465,
+        "TP_S_spec": 0.358553194156666,
+        "EP_S_ess": 0.9979053244485652,
+        "S_lig": 0.9286549412995119
+      },
+      {
+        "TP_symbol": "SFN",
+        "EP_symbol": "KIF11",
+        "RIPTAC_Score": 0.7184624735916773,
+        "G_loc": 1.0,
+        "G_stoich": 0.9973750380188784,
+        "TP_S_spec": 0.358553194156666,
+        "EP_S_ess": 0.9980123974025326,
+        "S_lig": 0.9250945897582582
+      },
+      {
+        "TP_symbol": "ACLY",
+        "EP_symbol": "PLK1",
+        "RIPTAC_Score": 0.709301403082534,
+        "G_loc": 1.0,
+        "G_stoich": 0.9996092947120679,
+        "TP_S_spec": 0.30630333737800924,
+        "EP_S_ess": 0.9976913761970329,
+        "S_lig": 0.9591663046625438
+      },
+      {
+        "TP_symbol": "ACLY",
+        "EP_symbol": "CHEK1",
+        "RIPTAC_Score": 0.7083412174700038,
+        "G_loc": 1.0,
+        "G_stoich": 0.99954049161868,
+        "TP_S_spec": 0.30630333737800924,
+        "EP_S_ess": 0.9946520982661815,
+        "S_lig": 0.9591663046625438
+      },
+      {
+        "TP_symbol": "ACLY",
+        "EP_symbol": "WEE1",
+        "RIPTAC_Score": 0.7066902475792791,
+        "G_loc": 1.0,
+        "G_stoich": 0.9999143347294734,
+        "TP_S_spec": 0.30630333737800924,
+        "EP_S_ess": 0.9979053244485652,
+        "S_lig": 0.9495261976375375
+      },
+      {
+        "TP_symbol": "ACLY",
+        "EP_symbol": "KIF11",
+        "RIPTAC_Score": 0.7043715185926074,
+        "G_loc": 1.0,
+        "G_stoich": 0.9981305069641239,
+        "TP_S_spec": 0.30630333737800924,
+        "EP_S_ess": 0.9980123974025326,
+        "S_lig": 0.9458858282054976
+      },
+      {
+        "TP_symbol": "SFN",
+        "EP_symbol": "TOP2A",
+        "RIPTAC_Score": 0.6996839168624421,
+        "G_loc": 1.0,
+        "G_stoich": 0.968851089855793,
+        "TP_S_spec": 0.358553194156666,
+        "EP_S_ess": 0.9911092752359288,
+        "S_lig": 0.9380831519646858
+      },
+      {
+        "TP_symbol": "CDK1",
+        "EP_symbol": "PLK1",
+        "RIPTAC_Score": 0.6972311128357196,
+        "G_loc": 1.0,
+        "G_stoich": 0.9981512005998573,
+        "TP_S_spec": 0.2480378200779846,
+        "EP_S_ess": 0.9976913761970329,
+        "S_lig": 1.0
+      },
+      {
+        "TP_symbol": "CDK1",
+        "EP_symbol": "CHEK1",
+        "RIPTAC_Score": 0.6960942814268148,
+        "G_loc": 1.0,
+        "G_stoich": 0.9978261859240187,
+        "TP_S_spec": 0.2480378200779846,
+        "EP_S_ess": 0.9946520982661815,
+        "S_lig": 1.0
+      },
+      {
+        "TP_symbol": "CDK1",
+        "EP_symbol": "WEE1",
+        "RIPTAC_Score": 0.6952892922400657,
+        "G_loc": 1.0,
+        "G_stoich": 0.9995941737201224,
+        "TP_S_spec": 0.2480378200779846,
+        "EP_S_ess": 0.9979053244485652,
+        "S_lig": 0.9899494936611666
+      },
+      {
+        "TP_symbol": "ACLY",
+        "EP_symbol": "TOP2A",
+        "RIPTAC_Score": 0.6917761059169182,
+        "G_loc": 1.0,
+        "G_stoich": 0.977631693992282,
+        "TP_S_spec": 0.30630333737800924,
+        "EP_S_ess": 0.9911092752359288,
+        "S_lig": 0.9591663046625438
+      },
+      {
+        "TP_symbol": "CDK1",
+        "EP_symbol": "KIF11",
+        "RIPTAC_Score": 0.6883553379894279,
+        "G_loc": 1.0,
+        "G_stoich": 0.991202217086861,
+        "TP_S_spec": 0.2480378200779846,
+        "EP_S_ess": 0.9980123974025326,
+        "S_lig": 0.9861541461658011
+      },
+      {
+        "TP_symbol": "TOP2A",
+        "EP_symbol": "WEE1",
+        "RIPTAC_Score": 0.6714045269812192,
+        "G_loc": 1.0,
+        "G_stoich": 0.9962695516540815,
+        "TP_S_spec": 0.1939052496772803,
+        "EP_S_ess": 0.9979053244485652,
+        "S_lig": 0.9899494936611666
+      }
+    ],
+    "PDAC": [
+      {
+        "TP_symbol": "SFN",
+        "EP_symbol": "PLK1",
+        "RIPTAC_Score": 0.8414311410678257,
+        "G_loc": 1.0,
+        "G_stoich": 0.9994510806425597,
+        "TP_S_spec": 0.6525576901691832,
+        "EP_S_ess": 0.9981508364165526,
+        "S_lig": 0.9380831519646858
+      },
+      {
+        "TP_symbol": "SFN",
+        "EP_symbol": "CHEK1",
+        "RIPTAC_Score": 0.8404822911183277,
+        "G_loc": 1.0,
+        "G_stoich": 0.9993544340886261,
+        "TP_S_spec": 0.6525576901691832,
+        "EP_S_ess": 0.9952573555975599,
+        "S_lig": 0.9380831519646858
+      },
+      {
+        "TP_symbol": "SFN",
+        "EP_symbol": "WEE1",
+        "RIPTAC_Score": 0.8387805873095255,
+        "G_loc": 1.0,
+        "G_stoich": 0.9998796301503465,
+        "TP_S_spec": 0.6525576901691832,
+        "EP_S_ess": 0.9975400163321901,
+        "S_lig": 0.9286549412995119
+      },
+      {
+        "TP_symbol": "SFN",
+        "EP_symbol": "KIF11",
+        "RIPTAC_Score": 0.835590669415172,
+        "G_loc": 1.0,
+        "G_stoich": 0.9973750380188784,
+        "TP_S_spec": 0.6525576901691832,
+        "EP_S_ess": 0.9974612762912766,
+        "S_lig": 0.9250945897582582
+      },
+      {
+        "TP_symbol": "SFN",
+        "EP_symbol": "TOP2A",
+        "RIPTAC_Score": 0.8132998744666977,
+        "G_loc": 1.0,
+        "G_stoich": 0.968851089855793,
+        "TP_S_spec": 0.6525576901691832,
+        "EP_S_ess": 0.9899991185674959,
+        "S_lig": 0.9380831519646858
+      },
+      {
+        "TP_symbol": "SFN",
+        "EP_symbol": "BRD4",
+        "RIPTAC_Score": 0.7706723875449392,
+        "G_loc": 1.0,
+        "G_stoich": 0.9960731205897984,
+        "TP_S_spec": 0.6525576901691832,
+        "EP_S_ess": 0.7708754477743952,
+        "S_lig": 0.9380831519646858
+      },
+      {
+        "TP_symbol": "SFN",
+        "EP_symbol": "CCND1",
+        "RIPTAC_Score": 0.7638606055716081,
+        "G_loc": 1.0,
+        "G_stoich": 0.9999661400054071,
+        "TP_S_spec": 0.6525576901691832,
+        "EP_S_ess": 0.7381281636876625,
+        "S_lig": 0.9380831519646858
+      },
+      {
+        "TP_symbol": "SFN",
+        "EP_symbol": "HCFC1",
+        "RIPTAC_Score": 0.7572505623991148,
+        "G_loc": 1.0,
+        "G_stoich": 0.9816088957414384,
+        "TP_S_spec": 0.6525576901691832,
+        "EP_S_ess": 0.9931463716117817,
+        "S_lig": 0.708237248385031
+      },
+      {
+        "TP_symbol": "SFN",
+        "EP_symbol": "CCNA2",
+        "RIPTAC_Score": 0.7496916791473273,
+        "G_loc": 1.0,
+        "G_stoich": 0.9998852966804181,
+        "TP_S_spec": 0.6525576901691832,
+        "EP_S_ess": 0.8556188326628805,
+        "S_lig": 0.7735631842325486
+      },
+      {
+        "TP_symbol": "SFN",
+        "EP_symbol": "RPA1",
+        "RIPTAC_Score": 0.7478476345773488,
+        "G_loc": 1.0,
+        "G_stoich": 0.8886471018701179,
+        "TP_S_spec": 0.6525576901691832,
+        "EP_S_ess": 0.9970315987723988,
+        "S_lig": 0.9380831519646858
+      },
+      {
+        "TP_symbol": "SFN",
+        "EP_symbol": "POLR2B",
+        "RIPTAC_Score": 0.7463399947553316,
+        "G_loc": 1.0,
+        "G_stoich": 0.9847012988541164,
+        "TP_S_spec": 0.6525576901691832,
+        "EP_S_ess": 0.9963744873360769,
+        "S_lig": 0.66
+      },
+      {
+        "TP_symbol": "SFN",
+        "EP_symbol": "SNRNP200",
+        "RIPTAC_Score": 0.74522888211164,
+        "G_loc": 1.0,
+        "G_stoich": 0.9284350914393258,
+        "TP_S_spec": 0.6525576901691832,
+        "EP_S_ess": 0.9985268821638182,
+        "S_lig": 0.8069696400732805
+      },
+      {
+        "TP_symbol": "SFN",
+        "EP_symbol": "RRM2",
+        "RIPTAC_Score": 0.734922345373976,
+        "G_loc": 1.0,
+        "G_stoich": 0.9853591615550913,
+        "TP_S_spec": 0.6525576901691832,
+        "EP_S_ess": 0.9991355373389421,
+        "S_lig": 0.6169278726074873
+      },
+      {
+        "TP_symbol": "SFN",
+        "EP_symbol": "CDC45",
+        "RIPTAC_Score": 0.7337750723848504,
+        "G_loc": 1.0,
+        "G_stoich": 0.9999370663207473,
+        "TP_S_spec": 0.6525576901691832,
+        "EP_S_ess": 0.997720636170075,
+        "S_lig": 0.5782732917920383
+      },
+      {
+        "TP_symbol": "SFN",
+        "EP_symbol": "RPS29",
+        "RIPTAC_Score": 0.7282904976627002,
+        "G_loc": 1.0,
+        "G_stoich": 0.9039419286830989,
+        "TP_S_spec": 0.6525576901691832,
+        "EP_S_ess": 0.9990767816508923,
+        "S_lig": 0.8164557550780077
+      }
+    ],
+    "LUAD": [
+      {
+        "TP_symbol": "SFN",
+        "EP_symbol": "PLK1",
+        "RIPTAC_Score": 0.9803531885101053,
+        "G_loc": 1.0,
+        "G_stoich": 0.9994510806425597,
+        "TP_S_spec": 1.0,
+        "EP_S_ess": 0.9982222443928959,
+        "S_lig": 0.9380831519646858
+      },
+      {
+        "TP_symbol": "SFN",
+        "EP_symbol": "CHEK1",
+        "RIPTAC_Score": 0.9793914219081448,
+        "G_loc": 1.0,
+        "G_stoich": 0.9993544340886261,
+        "TP_S_spec": 1.0,
+        "EP_S_ess": 0.995330488216315,
+        "S_lig": 0.9380831519646858
+      },
+      {
+        "TP_symbol": "SFN",
+        "EP_symbol": "WEE1",
+        "RIPTAC_Score": 0.977789426479568,
+        "G_loc": 1.0,
+        "G_stoich": 0.9998796301503465,
+        "TP_S_spec": 1.0,
+        "EP_S_ess": 0.9977021820825731,
+        "S_lig": 0.9286549412995119
+      },
+      {
+        "TP_symbol": "SFN",
+        "EP_symbol": "KIF11",
+        "RIPTAC_Score": 0.9743072749409512,
+        "G_loc": 1.0,
+        "G_stoich": 0.9973750380188784,
+        "TP_S_spec": 1.0,
+        "EP_S_ess": 0.9978104954283279,
+        "S_lig": 0.9250945897582582
+      },
+      {
+        "TP_symbol": "SFN",
+        "EP_symbol": "TOP2A",
+        "RIPTAC_Score": 0.948392407246358,
+        "G_loc": 1.0,
+        "G_stoich": 0.968851089855793,
+        "TP_S_spec": 1.0,
+        "EP_S_ess": 0.9915287260502657,
+        "S_lig": 0.9380831519646858
+      },
+      {
+        "TP_symbol": "TOP2A",
+        "EP_symbol": "WEE1",
+        "RIPTAC_Score": 0.9128773096806159,
+        "G_loc": 1.0,
+        "G_stoich": 0.9962695516540815,
+        "TP_S_spec": 0.8,
+        "EP_S_ess": 0.9977021820825731,
+        "S_lig": 0.9899494936611666
+      },
+      {
+        "TP_symbol": "SFN",
+        "EP_symbol": "BRD4",
+        "RIPTAC_Score": 0.9047331365504526,
+        "G_loc": 1.0,
+        "G_stoich": 0.9960731205897984,
+        "TP_S_spec": 1.0,
+        "EP_S_ess": 0.7562499173945159,
+        "S_lig": 0.9380831519646858
+      },
+      {
+        "TP_symbol": "TOP2A",
+        "EP_symbol": "PLK1",
+        "RIPTAC_Score": 0.9040233477352155,
+        "G_loc": 1.0,
+        "G_stoich": 0.9832040398735425,
+        "TP_S_spec": 0.8,
+        "EP_S_ess": 0.9982222443928959,
+        "S_lig": 1.0
+      },
+      {
+        "TP_symbol": "TOP2A",
+        "EP_symbol": "CHEK1",
+        "RIPTAC_Score": 0.9005056841298512,
+        "G_loc": 1.0,
+        "G_stoich": 0.9803032014511731,
+        "TP_S_spec": 0.8,
+        "EP_S_ess": 0.995330488216315,
+        "S_lig": 1.0
+      },
+      {
+        "TP_symbol": "CRABP2",
+        "EP_symbol": "PLK1",
+        "RIPTAC_Score": 0.8993692899440382,
+        "G_loc": 1.0,
+        "G_stoich": 0.9985084020546847,
+        "TP_S_spec": 1.0,
+        "EP_S_ess": 0.9982222443928959,
+        "S_lig": 0.6708203932499369
+      },
+      {
+        "TP_symbol": "CRABP2",
+        "EP_symbol": "CHEK1",
+        "RIPTAC_Score": 0.8982670008414743,
+        "G_loc": 1.0,
+        "G_stoich": 0.9982460722295585,
+        "TP_S_spec": 1.0,
+        "EP_S_ess": 0.995330488216315,
+        "S_lig": 0.6708203932499369
+      },
+      {
+        "TP_symbol": "CRABP2",
+        "EP_symbol": "WEE1",
+        "RIPTAC_Score": 0.8982400333812824,
+        "G_loc": 1.0,
+        "G_stoich": 0.9996726737264144,
+        "TP_S_spec": 1.0,
+        "EP_S_ess": 0.9977021820825731,
+        "S_lig": 0.6640783086353597
+      },
+      {
+        "TP_symbol": "SFN",
+        "EP_symbol": "CCNA2",
+        "RIPTAC_Score": 0.8960512912353801,
+        "G_loc": 1.0,
+        "G_stoich": 0.9998852966804181,
+        "TP_S_spec": 1.0,
+        "EP_S_ess": 0.8802837593793402,
+        "S_lig": 0.7735631842325486
+      },
+      {
+        "TP_symbol": "SFN",
+        "EP_symbol": "HCFC1",
+        "RIPTAC_Score": 0.8936722572944575,
+        "G_loc": 1.0,
+        "G_stoich": 0.9816088957414384,
+        "TP_S_spec": 1.0,
+        "EP_S_ess": 0.9931487828252924,
+        "S_lig": 0.708237248385031
+      },
+      {
+        "TP_symbol": "CRABP2",
+        "EP_symbol": "KIF11",
+        "RIPTAC_Score": 0.8914216657755506,
+        "G_loc": 1.0,
+        "G_stoich": 0.9928924523366197,
+        "TP_S_spec": 1.0,
+        "EP_S_ess": 0.9978104954283279,
+        "S_lig": 0.6615323121359984
+      }
+    ]
+  },
+  "pancancer_consensus_top15": [
+    {
+      "pair_key": "SFN\u2013PLK1",
+      "score_BRCA": 0.580572858880619,
+      "pct_BRCA": 1.1042231693142193,
+      "score_UCEC": 0.601810854281479,
+      "pct_UCEC": 0.6928838951310862,
+      "score_CCRCC": 0.7237561341625598,
+      "pct_CCRCC": 0.018525379770285292,
+      "score_PDAC": 0.8414311410678257,
+      "pct_PDAC": 0.018832391713747645,
+      "score_LUAD": 0.9803531885101053,
+      "pct_LUAD": 0.021404109589041095,
+      "n_cohorts": 5,
+      "mean_score": 0.7455848353805178
+    },
+    {
+      "pair_key": "SFN\u2013CHEK1",
+      "score_BRCA": 0.580068730645643,
+      "pct_BRCA": 1.1235955056179776,
+      "score_UCEC": 0.6008143511692604,
+      "pct_UCEC": 0.7490636704119851,
+      "score_CCRCC": 0.722774952446124,
+      "pct_CCRCC": 0.037050759540570584,
+      "score_PDAC": 0.8404822911183277,
+      "pct_PDAC": 0.03766478342749529,
+      "score_LUAD": 0.9793914219081448,
+      "pct_LUAD": 0.04280821917808219,
+      "n_cohorts": 5,
+      "mean_score": 0.7447063494574999
+    },
+    {
+      "pair_key": "SFN\u2013WEE1",
+      "score_BRCA": 0.5777896970432617,
+      "pct_BRCA": 1.2010848508330105,
+      "score_UCEC": 0.5989100477193344,
+      "pct_UCEC": 0.8239700374531835,
+      "score_CCRCC": 0.7213025238585993,
+      "pct_CCRCC": 0.05557613931085587,
+      "score_PDAC": 0.8387805873095255,
+      "pct_PDAC": 0.05649717514124294,
+      "score_LUAD": 0.977789426479568,
+      "pct_LUAD": 0.06421232876712328,
+      "n_cohorts": 5,
+      "mean_score": 0.7429144564820578
+    },
+    {
+      "pair_key": "SFN\u2013KIF11",
+      "score_BRCA": 0.5754128058216519,
+      "pct_BRCA": 1.2785741960480435,
+      "score_UCEC": 0.5965720746659587,
+      "pct_UCEC": 0.9176029962546817,
+      "score_CCRCC": 0.7184624735916773,
+      "pct_CCRCC": 0.07410151908114117,
+      "score_PDAC": 0.835590669415172,
+      "pct_PDAC": 0.07532956685499058,
+      "score_LUAD": 0.9743072749409512,
+      "pct_LUAD": 0.08561643835616438,
+      "n_cohorts": 5,
+      "mean_score": 0.7400690596870823
+    },
+    {
+      "pair_key": "CDK1\u2013PLK1",
+      "score_BRCA": 0.6949268845428842,
+      "pct_BRCA": 0.019372336303758234,
+      "score_UCEC": 0.7087503381810587,
+      "pct_UCEC": 0.03745318352059925,
+      "score_CCRCC": 0.6972311128357196,
+      "pct_CCRCC": 0.1852537977028529,
+      "score_PDAC": 0.6603612819976636,
+      "pct_PDAC": 0.4896421845574388,
+      "score_LUAD": 0.891149398534458,
+      "pct_LUAD": 0.3424657534246575,
+      "n_cohorts": 5,
+      "mean_score": 0.7304838032183567
+    },
+    {
+      "pair_key": "CDK1\u2013CHEK1",
+      "score_BRCA": 0.6942533027866246,
+      "pct_BRCA": 0.03874467260751647,
+      "score_UCEC": 0.707582683923408,
+      "pct_UCEC": 0.05617977528089888,
+      "score_CCRCC": 0.6960942814268148,
+      "pct_CCRCC": 0.2037791774731382,
+      "score_PDAC": 0.6592801000733255,
+      "pct_PDAC": 0.5084745762711864,
+      "score_LUAD": 0.8899935844188177,
+      "pct_LUAD": 0.3638698630136986,
+      "n_cohorts": 5,
+      "mean_score": 0.7294407905257981
+    },
+    {
+      "pair_key": "CDK1\u2013WEE1",
+      "score_BRCA": 0.6927136526950367,
+      "pct_BRCA": 0.0581170089112747,
+      "score_UCEC": 0.706430375081614,
+      "pct_UCEC": 0.0749063670411985,
+      "score_CCRCC": 0.6952892922400657,
+      "pct_CCRCC": 0.2223045572434235,
+      "score_PDAC": 0.6581188305978591,
+      "pct_PDAC": 0.527306967984934,
+      "score_LUAD": 0.8892678012954466,
+      "pct_LUAD": 0.3852739726027397,
+      "n_cohorts": 5,
+      "mean_score": 0.7283639903820045
+    },
+    {
+      "pair_key": "CDK1\u2013KIF11",
+      "score_BRCA": 0.6859043549030219,
+      "pct_BRCA": 0.07748934521503294,
+      "score_UCEC": 0.6995971745219328,
+      "pct_UCEC": 0.1310861423220974,
+      "score_CCRCC": 0.6883553379894279,
+      "pct_CCRCC": 0.2593553167839941,
+      "score_PDAC": 0.651441682415578,
+      "pct_PDAC": 0.5649717514124294,
+      "score_LUAD": 0.8807056957564914,
+      "pct_LUAD": 0.4280821917808219,
+      "n_cohorts": 5,
+      "mean_score": 0.7212008491172904
+    },
+    {
+      "pair_key": "TOP2A\u2013WEE1",
+      "score_BRCA": 0.6582743456368403,
+      "pct_BRCA": 0.09686168151879117,
+      "score_UCEC": 0.7093145435969358,
+      "pct_UCEC": 0.018726591760299626,
+      "score_CCRCC": 0.6714045269812192,
+      "pct_CCRCC": 0.2778806965542794,
+      "score_PDAC": 0.654054377475627,
+      "pct_PDAC": 0.5461393596986817,
+      "score_LUAD": 0.9128773096806159,
+      "pct_LUAD": 0.12842465753424656,
+      "n_cohorts": 5,
+      "mean_score": 0.7211850206742476
+    },
+    {
+      "pair_key": "SFN\u2013TOP2A",
+      "score_BRCA": 0.5606344161012081,
+      "pct_BRCA": 1.7047655947307245,
+      "score_UCEC": 0.5803625444019792,
+      "pct_UCEC": 1.3670411985018727,
+      "score_CCRCC": 0.6996839168624421,
+      "pct_CCRCC": 0.16672841793256762,
+      "score_PDAC": 0.8132998744666977,
+      "pct_PDAC": 0.09416195856873823,
+      "score_LUAD": 0.948392407246358,
+      "pct_LUAD": 0.10702054794520548,
+      "n_cohorts": 5,
+      "mean_score": 0.720474631815737
+    },
+    {
+      "pair_key": "TOP2A\u2013PLK1",
+      "score_BRCA": 0.6528065374429347,
+      "pct_BRCA": 0.1162340178225494,
+      "score_UCEC": 0.7033020094195137,
+      "pct_UCEC": 0.09363295880149813,
+      "score_CCRCC": 0.6655008393833938,
+      "pct_CCRCC": 0.29640607632456467,
+      "score_PDAC": 0.6486215019450192,
+      "pct_PDAC": 0.583804143126177,
+      "score_LUAD": 0.9040233477352155,
+      "pct_LUAD": 0.17123287671232876,
+      "n_cohorts": 5,
+      "mean_score": 0.7148508471852153
+    },
+    {
+      "pair_key": "TOP2A\u2013CHEK1",
+      "score_BRCA": 0.650441054701367,
+      "pct_BRCA": 0.13560635412630762,
+      "score_UCEC": 0.7003065712715818,
+      "pct_UCEC": 0.11235955056179776,
+      "score_CCRCC": 0.6626435261282221,
+      "pct_CCRCC": 0.3149314560948499,
+      "score_PDAC": 0.6458568669833377,
+      "pct_PDAC": 0.6214689265536724,
+      "score_LUAD": 0.9005056841298512,
+      "pct_LUAD": 0.19263698630136986,
+      "n_cohorts": 5,
+      "mean_score": 0.711950740642872
+    },
+    {
+      "pair_key": "SFN\u2013BRD4",
+      "score_BRCA": 0.5073714425111173,
+      "pct_BRCA": 4.533126695079426,
+      "score_UCEC": 0.5235146245771031,
+      "pct_UCEC": 3.6142322097378274,
+      "score_CCRCC": 0.638915422317552,
+      "pct_CCRCC": 0.4631344942571323,
+      "score_PDAC": 0.7706723875449392,
+      "pct_PDAC": 0.11299435028248588,
+      "score_LUAD": 0.9047331365504526,
+      "pct_LUAD": 0.14982876712328766,
+      "n_cohorts": 5,
+      "mean_score": 0.6690414027002328
+    },
+    {
+      "pair_key": "SFN\u2013HCFC1",
+      "score_BRCA": 0.5013389123531696,
+      "pct_BRCA": 4.8237117396358,
+      "score_UCEC": 0.5217887660441415,
+      "pct_UCEC": 3.7827715355805243,
+      "score_CCRCC": 0.6418523015722057,
+      "pct_CCRCC": 0.4075583549462764,
+      "score_PDAC": 0.7572505623991148,
+      "pct_PDAC": 0.15065913370998116,
+      "score_LUAD": 0.8936722572944575,
+      "pct_LUAD": 0.2996575342465753,
+      "n_cohorts": 5,
+      "mean_score": 0.6631805599326178
+    },
+    {
+      "pair_key": "SFN\u2013RPA1",
+      "score_BRCA": 0.5159794813737886,
+      "pct_BRCA": 3.7776055792328553,
+      "score_UCEC": 0.5348603178773326,
+      "pct_UCEC": 2.9962546816479403,
+      "score_CCRCC": 0.6434341937795385,
+      "pct_CCRCC": 0.3890329751759911,
+      "score_PDAC": 0.7478476345773488,
+      "pct_PDAC": 0.18832391713747645,
+      "score_LUAD": 0.8713767957745983,
+      "pct_LUAD": 0.5136986301369862,
+      "n_cohorts": 5,
+      "mean_score": 0.6626996846765214
+    }
+  ]
+}

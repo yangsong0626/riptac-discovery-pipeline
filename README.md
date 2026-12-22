@@ -45,6 +45,10 @@ riptac-discovery-pipeline/
 - **Top Unbiased Safe-TP RRA Pairs (5/5 CPTAC):** Uncovered **`NNMT`** (**`NNMT–KIF11`**, mean rank **0.012%**; **`NNMT–POLD1`**, 0.025%; **`NNMT–AURKA`**, 0.030%; **`NNMT–CDK9`**, 0.041%) alongside **`SFN`** (**`SFN–PLK1`**, 0.034%; **`SFN–CHEK1`**, 0.035%; **`SFN–WEE1`**, 0.038%; **`SFN–KIF11`**, 0.042%) and **`CASP3–KIF11`** (0.036%).
 - **Stage-2 Structural Readiness:** **18/18** audited benchmark and top consensus proteins have both **AlphaFold DB** models and **experimental ligand-bound PDB co-crystal structures** (`BRD4`: 611/645; `SFN`: 561/575; `ER`: 496/500; `AURKA`: 199/202; `CHEK1`: 168/168; `NNMT`: 29/33).
 
+- **P3 Quantitative Therapeutic Window & 13-Organ DLT Audit:** Integrated **51-tissue GTEx/HPA consensus RNA-seq** + **13 DLT organs** (exposing `S100A9` `30,401 nTPM` bone marrow, `SFN` `2,405 nTPM` esophagus / High IHC skin, `NNMT` `297 nTPM` liver) and solved the exact **Douglass et al. (2013) *JACS* three-body equilibrium model** (TI = `162×` ideal vs. `16.2×` unoptimized `Kd 1×/α=1`, `14.4×` `NNMT`-like, `4.3×` `SFN`-like). Re-ranking under **`DLT-13 IHC ≤ Low` + RNA safety** elevated **`PGR–CDC7`/`PGR–PLK4`** in BRCA/UCEC and nominated **`CBFB–WEE1`** (`0.011%`, `dlt13_max = 0.0`, max RNA `14.2 nTPM`), **`CBFB–PLK1`**, and **`CBFB–CHEK1`**.
+
+![P3 Therapeutic Window, 13-Organ DLT Audit & Clean-Window Discovery](figures/Figure6_RIPTAC_P3_Therapeutic_Window.png)
+
 ![P2 Unbiased Proteome-Wide Discovery, Permutation Significance & Structural Readiness](figures/Figure5_RIPTAC_P2_Unbiased_PRAD_Struct.png)
 
 ## Quick Start (Google Colab)

@@ -1,0 +1,22 @@
+symbol,uniprot_id,vital5_ihc_max,dlt13_ihc_max,dlt13_ihc_pen,dlt13_ihc_worst,rna_dlt13_max_nTPM,rna_dlt13_worst,rna_all50_max_nTPM,rna_all50_worst
+AR,P10275,0.667,0.667,0.051,kidney,35.8,liver,35.8,liver
+ER,P03372,0.0,0.0,0.0,bone marrow,15.8,liver,103.7,endometrium
+TP53,P04637,0.0,0.667,0.179,esophagus,35.4,skin,44.0,thymus
+NNMT,P40261,1.0,1.0,0.462,liver,297.1,liver,297.1,liver
+SFN,P31947,0.0,1.0,0.179,skin,2404.7,esophagus,2404.7,esophagus
+CASP3,P42574,0.667,0.667,0.333,bone marrow,47.5,duodenum,47.5,duodenum
+DCK,P27707,0.667,0.667,0.077,bone marrow,41.4,bone marrow,98.5,thymus
+SLC16A3,O15427,1.0,1.0,0.821,bone marrow,32.9,lung,134.4,skeletal muscle
+PNP,P00491,1.0,1.0,0.59,bone marrow,299.3,bone marrow,551.4,epididymis
+CDK1,P06493,0.667,0.667,0.487,bone marrow,50.2,bone marrow,68.9,thymus
+TOP2A,P11388,1.0,1.0,0.436,bone marrow,39.6,bone marrow,119.0,thymus
+PCNA,P12004,1.0,1.0,0.564,bone marrow,361.5,bone marrow,361.5,bone marrow
+S100A9,P06702,1.0,1.0,0.282,bone marrow,30401.1,bone marrow,30401.1,bone marrow
+BRD4,O60885,1.0,1.0,1.0,bone marrow,31.9,skin,59.1,skeletal muscle
+PLK1,P53350,0.667,0.667,0.564,heart muscle,30.2,bone marrow,40.9,thymus
+CHEK1,O14757,,,,N/A,24.9,bone marrow,28.7,seminal vesicle
+WEE1,P30291,0.667,0.667,0.282,bone marrow,55.1,skin,58.5,endometrium
+KIF11,P52732,1.0,1.0,0.769,bone marrow,18.2,bone marrow,35.3,thymus
+AURKA,O14965,0.333,0.333,0.179,bone marrow,14.5,bone marrow,28.8,testis
+CDK9,P50750,1.0,1.0,1.0,bone marrow,61.9,liver,85.2,ovary
+MTOR,P42345,1.0,1.0,0.744,heart muscle,9.0,heart muscle,20.5,testis

@@ -156,16 +156,11 @@ def solve_ternary_eq(L_free, TP_tot, EP_tot, Kd_tp, Kd_ep, alpha=10.0):
         return 0.0, 0.0, 0.0
     a = L_free / Kd_tp
     b = L_free / Kd_ep
-    c = alpha * a * b
-    # Solve [TP_f] and [EP_f] from mass conservation:
-    # TP_tot = TP_f * (1 + a) + c * TP_f * EP_f
-    # EP_tot = EP_f * (1 + b) + c * TP_f * EP_f
-    # Exact quadratic reduction! Substitute TP_f = (TP_tot - T) / (1 + a), EP_f = (EP_tot - T) / (1 + b) where T = [TP·L·EP]
-    # T = c * (TP_tot - T)(EP_tot - T) / ((1+a)(1+b))  => quadratic in T!
+    c = (alpha * L_free) / (Kd_tp * Kd_ep)  # M^-1 (Douglass et al. 2013 JACS)
     if c == 0:
         T = 0.0
     else:
-        K = ((1.0 + a) * (1.0 + b)) / c
+        K = ((1.0 + a) * (1.0 + b)) / c  # units: M
         # T^2 - (TP_tot + EP_tot + K)*T + TP_tot*EP_tot = 0, take smaller physical root <= min(TP_tot, EP_tot)
         B = TP_tot + EP_tot + K
         disc = max(0.0, B * B - 4.0 * TP_tot * EP_tot)

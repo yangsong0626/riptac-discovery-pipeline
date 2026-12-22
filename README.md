@@ -8,23 +8,27 @@ End-to-end, reproducible Google Colab pipeline and manuscript for systematic **R
 riptac-discovery-pipeline/
 ├── README.md
 ├── LICENSE
-├── RIPTAC_Manuscript.md                          # Complete manuscript draft (with Mermaid pipeline diagram, Tables 1–5, & verified refs)
+├── RIPTAC_Manuscript.md                          # Complete V4 manuscript (Figures 1–6, Tables 1–10, & 19 verified refs)
 ├── notebooks/
 │   └── RIPTAC_Discovery_Pipeline_Fixed.ipynb     # Bug-free, fully automated Colab notebook (5 CPTAC cohorts + Figures 2 & 3)
 ├── scripts/
-│   └── run_p2_upgrades.py                        # P2 unbiased Pharos (1.47M pairs), neg controls, permutation null & PDB/OT
+│   ├── run_p2_upgrades.py                        # P2 unbiased Pharos (1.47M pairs), neg controls, permutation null & PDB/OT
+│   └── run_p3_therapeutic_window.py              # P3 13-organ DLT audit, 51-tissue RNA, Douglass (2013) model & Clean-Window RRA
 ├── figures/
 │   ├── Figure1_RIPTAC_Pipeline.{png,pdf}
 │   ├── Figure2_RIPTAC_Validation_BRCA.{png,pdf}
 │   ├── Figure2_RIPTAC_Validation_UCEC.{png,pdf}
 │   ├── Figure3_RIPTAC_PanCancer_Discovery.{png,pdf}
 │   ├── Figure4_RIPTAC_P1_Upgrades.{png,pdf}
-│   └── Figure5_RIPTAC_P2_Unbiased_PRAD_Struct.{png,pdf}
+│   ├── Figure5_RIPTAC_P2_Unbiased_PRAD_Struct.{png,pdf}
+│   └── Figure6_RIPTAC_P3_Therapeutic_Window.{png,pdf}
 ├── submission/
-│   ├── RIPTAC_LaTeX_Overleaf_Submission.zip      # Ready-to-upload Overleaf package (main.tex + refs.bib + cover_letter.tex + 6 vector PDFs)
-│   ├── latex/                                    # Unpacked pure-ASCII LaTeX source & BibTeX (18 verified refs)
+│   ├── RIPTAC_LaTeX_Overleaf_Submission.zip      # Ready-to-upload Overleaf package (main.tex + references.bib + cover_letter.tex + 7 vector PDFs)
+│   ├── latex/                                    # Unpacked pure-ASCII LaTeX source & BibTeX (19 verified refs)
+│   ├── pdf/
+│   │   └── RIPTAC_Manuscript_V4.pdf              # Publication-grade formatted PDF manuscript (7 embedded figs + Tables 1–10)
 │   └── word/
-│       ├── RIPTAC_Manuscript_V3.docx             # Styled Word manuscript (6 embedded 300 DPI figs + Tables 1–8)
+│       ├── RIPTAC_Manuscript_V4.docx             # Styled Word manuscript (7 embedded 300 DPI figs + Tables 1–10)
 │       └── Cover_Letter.docx                     # Editable Word cover letter template
 └── results/
     ├── Top100_RIPTAC_{BRCA,UCEC,CCRCC,PDAC,LUAD}.csv
@@ -33,12 +37,16 @@ riptac-discovery-pipeline/
     ├── P1_*.csv / riptac_p1_summary.json
     ├── P2_Unbiased_RRA_SafeTP_Top15.csv
     ├── P2_structural_readiness.csv
-    └── riptac_p2_summary.json
+    ├── riptac_p2_summary.json
+    ├── P3_DLT13_toxicity_audit.csv
+    ├── P3_therapeutic_window_model.csv
+    ├── P3_CleanWindow_RRA_Top15.csv
+    └── riptac_p3_summary.json
 ```
 
 ![Pan-Cancer Benchmark & Discovery](figures/Figure3_RIPTAC_PanCancer_Discovery.png)
 
-## Key Results Summary (V3 — Includes P1 & P2 Unbiased Proteome-Wide Upgrades)
+## Key Results Summary (V4 — Includes P1, P2 Unbiased Screen & P3 Therapeutic Window)
 
 - **V1/P1 Targeted Benchmark (556/696 ChEMBL targets, 25,893 pairs):** PaxDb absolute stoichiometry outperformed CPTAC relative TMT ratios in **5/5 cohorts** (ΔAUROC **+0.024 to +0.268**); adding **`Safe-TP (1 − S_ess(TP))`** achieved **`BH-FDR < 0.05` in 5/5 cohorts** (`Hybrid + Safe-TP` AUROC: BRCA `0.929`, UCEC `0.903`, CCRCC `0.909`, PDAC `0.973`, LUAD `0.977`).
 - **P2 Unbiased Proteome-Wide Discovery (2,691 Pharos `Tclin`/`Tchem` targets, 1,470,630 pairs):** **5/5 cohorts** passed **1,000× empirical permutation testing (`p < 0.05`)** (`Safe-TP` AUROC: BRCA `0.744`, *p*=0.027; UCEC `0.751`, *p*=0.048; CCRCC `0.879`, *p*=0.026; PDAC `0.993`, *p*=0.007; LUAD `0.999`, *p*=0.004; **0.899–1.000** vs. curated secreted/compartment-incompatible negative controls).

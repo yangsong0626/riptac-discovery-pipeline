@@ -8,7 +8,8 @@ End-to-end, reproducible Google Colab pipeline and manuscript for systematic **R
 riptac-discovery-pipeline/
 ├── README.md
 ├── LICENSE
-├── RIPTAC_Manuscript.md                          # Complete V4 manuscript (Figures 1–6, Tables 1–10, & 19 verified refs)
+├── RIPTAC_Manuscript.md                          # Complete V4 English manuscript (Figures 1–6, Tables 1–10, & 19 verified refs)
+├── RIPTAC_Manuscript_ZH.md                       # Complete V4 Chinese manuscript (中文版全文，图表与数据完全一致)
 ├── notebooks/
 │   └── RIPTAC_Discovery_Pipeline_Fixed.ipynb     # Bug-free, fully automated Colab notebook (5 CPTAC cohorts + Figures 2 & 3)
 ├── scripts/
@@ -26,7 +27,8 @@ riptac-discovery-pipeline/
 │   ├── RIPTAC_LaTeX_Overleaf_Submission.zip      # Ready-to-upload Overleaf package (main.tex + references.bib + cover_letter.tex + 7 vector PDFs)
 │   ├── latex/                                    # Unpacked pure-ASCII LaTeX source & BibTeX (19 verified refs)
 │   ├── pdf/
-│   │   └── RIPTAC_Manuscript_V4.pdf              # Publication-grade formatted PDF manuscript (7 embedded figs + Tables 1–10)
+│   │   ├── RIPTAC_Manuscript_V4.pdf              # Publication-grade English PDF manuscript (7 embedded figs + Tables 1–10)
+│   │   └── RIPTAC_Manuscript_V4_ZH.pdf           # Publication-grade Chinese PDF manuscript (中文版 18 页高清排版)
 │   └── word/
 │       ├── RIPTAC_Manuscript_V4.docx             # Styled Word manuscript (7 embedded 300 DPI figs + Tables 1–10)
 │       └── Cover_Letter.docx                     # Editable Word cover letter template

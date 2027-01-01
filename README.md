@@ -42,8 +42,20 @@ End-to-end Google Colab pipeline and manuscript for systematic **Regulated Induc
 > the framing of a weighted three-term multi-omics score. See
 > [`audit/README.md`](audit/README.md).
 >
-> Discovery output (the `NNMT`/`SFN`/`CBFB` nominations) remains a **hypothesis
-> list**, not a validated ranking: nothing in the benchmark tests a *novel* pair.
+> **Gate-definition robustness (175 variants/cohort) shows the nominations are
+> not stable — and that AUROC cannot see it.** Sweeping `G_stoich`'s slope and
+> midpoint moves AUROC by ≤ `0.020` and keeps Spearman ρ ≥ `0.984` while
+> replacing up to **92% of the top-100 pairs**. Conversely, dropping the `0.6`
+> cytosol→nucleus allowance halves BRCA AUROC (`0.744` → `0.547`) and changes
+> **none** of the top 100. The cause is structural: all 100/100 top discovery
+> pairs sit at `G_loc = 1.0`, while `AR–BRD4` and `AR–CBP` ride the `0.6`
+> bridge — **the benchmark and the discovery output use disjoint branches of the
+> same gate, so the benchmark cannot validate the nominations.**
+>
+> Discovery output (the `NNMT`/`SFN`/`CBFB` nominations) is therefore a
+> **hypothesis list conditioned on one gate parameterization**, not a validated
+> ranking: nothing in the benchmark tests a *novel* pair, and in UCEC over half
+> the gate variants drop most of the published top 15 out of the top 0.1%.
 >
 > The Markdown manuscripts, `latex/main.tex` and the Overleaf zip carry these
 > corrections. **The PDFs do not** — see
@@ -63,6 +75,7 @@ riptac-discovery-pipeline/
 ├── audit/
 │   ├── audit_claims.py                           # Stdlib-only re-derivation of every headline claim (runs in CI)
 │   ├── run_gate_only_control.py                  # Degenerate gate-only control; reproduces all 15 published AUROCs first
+│   ├── run_gate_perturbation.py                  # 175 gate variants/cohort: compartment rules, G_stoich k/θ, annotation source
 │   └── README.md                                 # What the audit found and which numbers are withdrawn
 ├── scripts/
 │   ├── run_p2_upgrades.py                        # P2 unbiased Pharos (1.47M pairs), neg controls, permutation null & PDB/OT
@@ -99,7 +112,9 @@ riptac-discovery-pipeline/
     ├── P3_therapeutic_window_model.csv
     ├── P3_CleanWindow_RRA_Top15.csv
     ├── riptac_p3_summary.json
-    └── P2_gate_only_control.json                 # Gate-only / gates-only / no-gates controls (V5)
+    ├── P2_gate_only_control.json                 # Gate-only / gates-only / no-gates controls (V5)
+    ├── P2_gate_perturbation.json                 # Gate-definition robustness summary (V5)
+    └── P2_gate_perturbation_grid.csv             # Full 875-row perturbation grid (V5)
 ```
 
 ![Pan-Cancer Benchmark & Discovery](figures/Figure3_RIPTAC_PanCancer_Discovery.png)
@@ -134,7 +149,12 @@ RIPTAC_WORK_DIR=/path/to/RIPTAC_Data python3 audit/run_gate_only_control.py
 ```
 
 It re-derives all 15 published `base`/`safe`/`hybrid_safe` AUROCs before
-emitting any control, and refuses to report if they disagree.
+emitting any control, and refuses to report if they disagree. The gate-definition
+robustness sweep runs the same way:
+
+```bash
+RIPTAC_WORK_DIR=/path/to/RIPTAC_Data python3 audit/run_gate_perturbation.py
+```
 
 ## Quick Start (Google Colab)
 

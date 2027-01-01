@@ -143,8 +143,8 @@ def load() -> dict:
     log(f"[{time.time()-T0:.1f}s] loaded | loc={len(loc_rescued)} "
         f"pharos={len(df_pharos)} pax={len(df_pax)} dep={len(dep_tbl)} "
         f"| ER(P03372)={sorted(loc_rescued.get('P03372', set()))}")
-    return dict(up_to_sym=up_to_sym, loc=loc_rescued, vital_pen=vital_pen,
-                vital_max=vital_max, df_pax=df_pax, dep_tbl=dep_tbl,
+    return dict(up_to_sym=up_to_sym, loc=loc_rescued, loc_hpa=loc_hpa, loc_uni=loc_uni,
+                vital_pen=vital_pen, vital_max=vital_max, df_pax=df_pax, dep_tbl=dep_tbl,
                 df_pharos=df_pharos, cohort_dfs=cohort_dfs, cptac_names=cptac_names)
 
 

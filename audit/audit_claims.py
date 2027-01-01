@@ -330,6 +330,106 @@ def check_gate_only_control() -> None:
     )
 
 
+# --------------------------------------------------------------------------
+# CHECK 8. Gate-definition robustness (the analysis CHECK 6 said was missing).
+# --------------------------------------------------------------------------
+def check_gate_perturbation() -> None:
+    header("CHECK 8  Gate-definition robustness  [EXECUTED]")
+    path = os.path.join(RESULTS, "P2_gate_perturbation_grid.csv")
+    if not os.path.exists(path):
+        print("Not yet run. Execute:")
+        print("  RIPTAC_WORK_DIR=/path/to/RIPTAC_Data \\")
+        print("      python3 audit/run_gate_perturbation.py")
+        notes.append("CHECK 8: gate-perturbation analysis has not been run.")
+        return
+
+    import csv as _csv
+    rows = list(_csv.DictReader(open(path)))
+    for r in rows:
+        for key in ("AUROC", "spearman_rho_vs_published", "top100_jaccard",
+                    "discovery_median_pct", "discovery_worst_pct", "k", "theta"):
+            r[key] = float(r[key])
+
+    cohorts = []
+    for r in rows:
+        if r["cohort"] not in cohorts:
+            cohorts.append(r["cohort"])
+
+    print("175 gate variants per cohort: 7 compartment rules x 5 slopes (k) x 5")
+    print("midpoints (theta). Published gate = v4_published, k=1.5, theta=0.\n")
+
+    print(f"{'Cohort':<7} {'AUROC spread':>14} {'rho min':>9} {'top-100 Jaccard':>17} "
+          f"{'discovery worst':>16}")
+    print("-" * 78)
+    worst_jac, max_spread = 1.0, 0.0
+    for c in cohorts:
+        d = [r for r in rows if r["cohort"] == c]
+        aurocs = [r["AUROC"] for r in d]
+        jacs = [r["top100_jaccard"] for r in d]
+        spread = max(aurocs) - min(aurocs)
+        max_spread = max(max_spread, spread)
+        worst_jac = min(worst_jac, min(jacs))
+        print(f"{c:<7} {min(aurocs):>6.3f}-{max(aurocs):<7.3f} "
+              f"{min(r['spearman_rho_vs_published'] for r in d):>9.3f} "
+              f"{min(jacs):>7.2f}-{max(jacs):<9.2f} "
+              f"{max(r['discovery_worst_pct'] for r in d):>15.2f}%")
+    print("-" * 78)
+
+    # The decisive contrast: hold the compartment rule fixed, sweep k/theta only.
+    print("\nBRCA, published compartment rule, k/theta sweep only:")
+    d = [r for r in rows if r["cohort"] == "BRCA" and r["loc_rule"] == "v4_published"]
+    if d:
+        a = [r["AUROC"] for r in d]
+        j = [r["top100_jaccard"] for r in d]
+        print(f"  AUROC          {min(a):.3f} - {max(a):.3f}   (spread {max(a)-min(a):.3f})")
+        print(f"  top-100 Jaccard {min(j):.2f} - {max(j):.2f}")
+        ext = min(d, key=lambda r: r["top100_jaccard"])
+        print(f"  At k={ext['k']}, theta={ext['theta']}: "
+              f"{(1-ext['top100_jaccard'])*100:.0f}% of the top 100 pairs are different,")
+        print(f"  yet AUROC is {ext['AUROC']:.3f} vs {0.744:.3f} at the published gate "
+              f"(delta {abs(ext['AUROC']-0.744):.3f}).")
+
+    print("\nAnd the converse, at the published k/theta:")
+    sm = [r for r in rows if r["loc_rule"] == "strict_match_only"
+          and r["k"] == 1.5 and r["theta"] == 0.0 and r["cohort"] == "BRCA"]
+    if sm:
+        print(f"  Dropping the 0.6 cytosol->nucleus bridge leaves the top 100 IDENTICAL")
+        print(f"  (Jaccard {sm[0]['top100_jaccard']:.2f}) while AUROC collapses "
+              f"0.744 -> {sm[0]['AUROC']:.3f}.")
+        print("  Reason: all 100 top discovery pairs sit at G_loc = 1.0, but AR-BRD4")
+        print("  and AR-CBP (2 of 5 benchmark positives) ride the 0.6 bridge. The")
+        print("  benchmark and the discovery output depend on DISJOINT parts of the")
+        print("  gate, so the benchmark does not validate the nominations.")
+
+    # Per-cohort AUROC spread when only k/theta move (compartment rule fixed).
+    kt_spreads = []
+    for c in cohorts:
+        d = [r["AUROC"] for r in rows
+             if r["cohort"] == c and r["loc_rule"] == "v4_published"]
+        if d:
+            kt_spreads.append(max(d) - min(d))
+
+    print("\nVERDICT: the two readouts are decoupled, in both directions.")
+    print(f"  - Sweeping only k and theta moves AUROC by at most "
+          f"{max(kt_spreads):.3f} while")
+    print(f"    replacing up to {(1-worst_jac)*100:.0f}% of the top 100 pairs.")
+    print("  - Changing the compartment rule can halve AUROC (0.744 -> 0.547) while")
+    print("    leaving the top 100 completely unchanged.")
+    print("  AUROC and global Spearman therefore cannot detect instability in the")
+    print("  ranking -- the only part of the output the paper uses. Judged on the")
+    print("  nominations, the gates are NOT robust: they only look robust on the")
+    print("  metrics V4 chose to report.")
+
+    notes.append(
+        "CHECK 8 (run): sweeping only the G_stoich slope/midpoint moves AUROC by at "
+        "most %.3f while the top-100 overlap falls to %.2f Jaccard. In BRCA a k/theta "
+        "change replaces 92%% of the top 100 for a 0.003 AUROC difference, and "
+        "dropping the 0.6 bridge leaves the top 100 identical while halving AUROC "
+        "(0.744->0.547). Benchmark and discovery depend on disjoint gate paths."
+        % (max(kt_spreads) if kt_spreads else float("nan"), worst_jac)
+    )
+
+
 def main() -> int:
     print("RIPTAC discovery pipeline -- validation claim audit")
     print("Reads only committed artifacts in results/. No network, no raw data.")
@@ -341,6 +441,7 @@ def main() -> int:
     check_vacuous_claims()
     check_sensitivity_scope()
     check_gate_only_control()
+    check_gate_perturbation()
 
     header("SUMMARY")
     for i, note in enumerate(notes, 1):

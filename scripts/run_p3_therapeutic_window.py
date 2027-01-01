@@ -8,7 +8,8 @@ import seaborn as sns
 from scipy.optimize import root
 from scipy.stats import beta as beta_dist
 
-WORK_DIR = "/content/drive/MyDrive/RIPTAC_Data"
+# Override with RIPTAC_WORK_DIR so this runs outside one specific Colab account.
+WORK_DIR = os.environ.get("RIPTAC_WORK_DIR", "/content/drive/MyDrive/RIPTAC_Data")
 t0 = time.time()
 ua = {"User-Agent": "Mozilla/5.0"}
 log_lines = []

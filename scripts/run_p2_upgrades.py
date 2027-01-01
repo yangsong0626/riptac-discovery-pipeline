@@ -9,7 +9,8 @@ import seaborn as sns
 from scipy.stats import mannwhitneyu, beta as beta_dist
 from sklearn.metrics import roc_auc_score
 
-WORK_DIR = "/content/drive/MyDrive/RIPTAC_Data"
+# Override with RIPTAC_WORK_DIR so this runs outside one specific Colab account.
+WORK_DIR = os.environ.get("RIPTAC_WORK_DIR", "/content/drive/MyDrive/RIPTAC_Data")
 t0 = time.time()
 ua = {"User-Agent": "Mozilla/5.0"}
 log_lines = []
@@ -327,6 +328,8 @@ def score_unbiased(cname, abund_df, loc_map, use_hybrid=False):
         "TP_symbol": [up_to_sym.get(u, u) for u in tp["uniprot_id"].values[tp_idx]],
         "EP_symbol": [up_to_sym.get(u, u) for u in ep["uniprot_id"].values[ep_idx]],
         "G_loc": G_loc, "G_stoich": G_st, "log2_stoich_ratio": log2_r,
+        # Ungated weighted sum, kept so that gate-free controls can be evaluated.
+        "wsum_ungated": wsum,
         "TP_chronos_pan": tp["TP_chronos_pan"].values[tp_idx],
         "TP_vital_ihc_max": tp["vital_ihc_max"].values[tp_idx],
         "TP_S_spec": tp["S_spec"].values[tp_idx],
@@ -363,15 +366,51 @@ for cname in all_cnames:
     m_safe = eval_with_perm(df_b["RIPTAC_Score_Safe"].values, y)
     m_hybsafe = eval_with_perm(df_h["RIPTAC_Score_Safe"].values, y)
 
-    is_neg = (df_b["TP_uniprot_id"].isin(NEG_SECRETED_TPS).values) | (df_b["G_loc"].values == 0.0)
+    # --- Negative controls -------------------------------------------------
+    # V4 BUG (corrected here): the negative set was
+    #     is_neg = TP in NEG_SECRETED_TPS | (G_loc == 0.0)
+    # Because score = G_loc * ... , every G_loc == 0 pair scores exactly 0.0, so
+    # that second clause defined negatives as "pairs my own gate already zeroed"
+    # and then credited the model for ranking them last. It made the reported
+    # AUROC an arithmetic identity -- see audit/audit_claims.py CHECK 1, which
+    # reproduces the published 0.899-1.000 to within 0.0008 using no data at all.
+    #
+    # Negatives are now the curated secreted plasma proteins only. Note that the
+    # localization gate zeroes those too (the scoring loop skips any "Secreted"
+    # TP), so the GATED score still cannot be informative against them. The
+    # honest test is whether the weighted feature terms separate secreted
+    # negatives BEFORE the gate is applied; that is reported as
+    # AUROC_vs_NegCtrl_ungated and is the number to cite.
+    is_neg = df_b["TP_uniprot_id"].isin(NEG_SECRETED_TPS).values
     mask_bn = (y == 1) | is_neg
     neg_auc = 0.0
-    if mask_bn.sum() > int(y.sum()):
-        neg_auc = float(roc_auc_score(y[mask_bn], df_b["RIPTAC_Score_Safe"].values[mask_bn]))
+    if mask_bn.sum() > int(y.sum()) and is_neg.sum() > 0:
+        gated = df_b["RIPTAC_Score_Safe"].values
+        ungated = df_b["wsum_ungated"].values
+        neg_auc = float(roc_auc_score(y[mask_bn], ungated[mask_bn]))
         p2_summary["neg_control_auroc"][cname] = {
-            "AUROC_vs_NegCtrl": neg_auc, "N_neg": int(is_neg.sum()), "N_pos": int(y.sum()),
-            "FPR_at_top5pct": float((df_b["RIPTAC_Score_Safe"].values[is_neg] >= np.percentile(df_b["RIPTAC_Score_Safe"].values, 95)).mean()),
+            # Informative: gate removed, so the features must do the work.
+            "AUROC_vs_NegCtrl_ungated": neg_auc,
+            # Retained only for comparison with V4; degenerate by construction.
+            "AUROC_vs_NegCtrl_gated_DEGENERATE": float(roc_auc_score(y[mask_bn], gated[mask_bn])),
+            "N_neg": int(is_neg.sum()), "N_pos": int(y.sum()),
+            "n_neg_zeroed_by_gate": int((gated[is_neg] == 0.0).sum()),
+            "FPR_at_top5pct_ungated": float(
+                (ungated[is_neg] >= np.percentile(ungated, 95)).mean()
+            ),
         }
+
+    # --- Degenerate gate-only baselines ------------------------------------
+    # The decisive control that V4 lacked. Every published ablation removes a
+    # term from  G_loc * G_stoich * (0.4*S_spec + 0.3*S_ess + 0.3*S_lig);  none
+    # asked what the multiplicative gates achieve on their own. G_loc is 1.0 or
+    # 0.6 on every scored positive and 0.0 on most pairs, so the gate alone may
+    # already reproduce the headline AUROC -- in which case the multi-omics
+    # model adds nothing over a compartment filter. If gate_only is close to
+    # safe/hybrid_safe, the central claim of the paper does not survive.
+    m_gate_only = eval_with_perm(df_b["G_loc"].values, y)
+    m_gates_only = eval_with_perm((df_b["G_loc"] * df_b["G_stoich"]).values, y)
+    m_ungated = eval_with_perm(df_b["wsum_ungated"].values, y)
 
     df_hs = df_b.sort_values("RIPTAC_Score_Safe", ascending=False).reset_index(drop=True)
     pos_detail = []
@@ -388,8 +427,18 @@ for cname in all_cnames:
     p2_summary["cohorts"][cname] = {
         "n_tp": int(df_b["TP_uniprot_id"].nunique()), "n_ep": int(df_b["EP_uniprot_id"].nunique()),
         "base": m_base, "safe": m_safe, "hybrid_safe": m_hybsafe, "pos_detail_safe": pos_detail,
+        # Degenerate controls: any headline AUROC must be read against these.
+        "gate_only_G_loc": m_gate_only,
+        "gates_only_G_loc_x_G_stoich": m_gates_only,
+        "ungated_weighted_sum": m_ungated,
+        "gain_over_gate_only": float(m_safe["AUROC"] - m_gate_only["AUROC"]),
     }
-    log(f"\n[{cname}] UNBIASED pairs={len(df_b):,} ({df_b['TP_uniprot_id'].nunique()}x{df_b['EP_uniprot_id'].nunique()}) | n_pos={int(y.sum())} | Base={m_base['AUROC']:.3f} | Safe={m_safe['AUROC']:.3f} (perm_p={m_safe['perm_p_1000']:.4f}) | Hyb+Safe={m_hybsafe['AUROC']:.3f} | vsNeg={neg_auc:.3f}")
+    log(f"\n[{cname}] UNBIASED pairs={len(df_b):,} ({df_b['TP_uniprot_id'].nunique()}x{df_b['EP_uniprot_id'].nunique()}) | n_pos={int(y.sum())} | Base={m_base['AUROC']:.3f} | Safe={m_safe['AUROC']:.3f} (perm_p={m_safe['perm_p_1000']:.4f}) | Hyb+Safe={m_hybsafe['AUROC']:.3f} | vsNeg(ungated)={neg_auc:.3f}")
+    log(f"    CONTROLS: G_loc only={m_gate_only['AUROC']:.3f} | G_loc*G_stoich={m_gates_only['AUROC']:.3f} | ungated wsum={m_ungated['AUROC']:.3f} | Safe gain over gate-only={m_safe['AUROC'] - m_gate_only['AUROC']:+.3f}")
+    if m_safe["AUROC"] - m_gate_only["AUROC"] < 0.05:
+        log(f"    *** WARNING [{cname}]: the full model adds <0.05 AUROC over the bare")
+        log(f"        localization gate. The multi-omics scoring is not carrying the")
+        log(f"        result; report this rather than the headline AUROC. ***")
     for pd_ in pos_detail:
         log(f"    {pd_['pair']:8s}: rank {pd_['rank']:6,}/{len(df_hs):,} ({pd_['pct']:5.2f}%) | G_loc={pd_['G_loc']} G_st={pd_['G_stoich']:.3f} score_safe={pd_['score_safe']:.3f}")
 

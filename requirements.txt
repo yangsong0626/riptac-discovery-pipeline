@@ -1,0 +1,13 @@
+# Pinned to the versions the committed V4 results were produced with.
+# Install with:  pip install -r requirements.txt
+#
+# audit/audit_claims.py needs NONE of these -- it runs on the standard library
+# alone, so the validation audit is reproducible without any environment setup.
+numpy==1.26.4
+pandas==2.2.2
+scipy==1.13.1
+scikit-learn==1.5.0
+matplotlib==3.9.0
+seaborn==0.13.2
+requests==2.32.3
+pyreadr==0.5.2

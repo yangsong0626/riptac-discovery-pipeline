@@ -1,0 +1,275 @@
+{
+  "work_dir_fingerprint": {},
+  "cohorts": {
+    "BRCA": {
+      "reproduced": {
+        "base": {
+          "AUROC": 0.7201179091501847,
+          "MannWhitney_p": 0.034688338174545266,
+          "N_pos": 5,
+          "N_total": 257661
+        },
+        "safe": {
+          "AUROC": 0.7442291272083709,
+          "MannWhitney_p": 0.02195885897444546,
+          "N_pos": 5,
+          "N_total": 257661
+        },
+        "hybrid_safe": {
+          "AUROC": 0.7634927965970131,
+          "MannWhitney_p": 0.014860093234331741,
+          "N_pos": 5,
+          "N_total": 257661
+        }
+      },
+      "published": {
+        "base": 0.7201179091501847,
+        "safe": 0.7442291272083709,
+        "hybrid_safe": 0.7634927965970131
+      },
+      "controls": {
+        "gate_only_G_loc": {
+          "AUROC": 0.5725180085074674,
+          "MannWhitney_p": 0.26469802058895364,
+          "N_pos": 5,
+          "N_total": 257661
+        },
+        "gates_only_G_loc_x_G_stoich": {
+          "AUROC": 0.7077964417673177,
+          "MannWhitney_p": 0.04323614291882961,
+          "N_pos": 5,
+          "N_total": 257661
+        },
+        "ungated_weighted_sum": {
+          "AUROC": 0.6661028658366194,
+          "MannWhitney_p": 0.09911525281135092,
+          "N_pos": 5,
+          "N_total": 257661
+        },
+        "gain_of_safe_over_gate_only": 0.1717111187009035
+      },
+      "G_loc_distribution": {
+        "0.0": 0.4911336989299894,
+        "0.6": 0.07180753004917313,
+        "1.0": 0.43705877102083746
+      }
+    },
+    "UCEC": {
+      "reproduced": {
+        "base": {
+          "AUROC": 0.7269085506401176,
+          "MannWhitney_p": 0.029171371204414005,
+          "N_pos": 5,
+          "N_total": 288077
+        },
+        "safe": {
+          "AUROC": 0.7506331750395734,
+          "MannWhitney_p": 0.018261779844498546,
+          "N_pos": 5,
+          "N_total": 288077
+        },
+        "hybrid_safe": {
+          "AUROC": 0.7428538698658669,
+          "MannWhitney_p": 0.021374868199069322,
+          "N_pos": 5,
+          "N_total": 288077
+        }
+      },
+      "published": {
+        "base": 0.7269085506401176,
+        "safe": 0.7506331750395734,
+        "hybrid_safe": 0.7428538698658669
+      },
+      "controls": {
+        "gate_only_G_loc": {
+          "AUROC": 0.5880391013357772,
+          "MannWhitney_p": 0.2213105472421033,
+          "N_pos": 5,
+          "N_total": 288077
+        },
+        "gates_only_G_loc_x_G_stoich": {
+          "AUROC": 0.7259820461551278,
+          "MannWhitney_p": 0.02968901580731855,
+          "N_pos": 5,
+          "N_total": 288077
+        },
+        "ungated_weighted_sum": {
+          "AUROC": 0.4930520842011719,
+          "MannWhitney_p": 0.5214608929686305,
+          "N_pos": 5,
+          "N_total": 288077
+        },
+        "gain_of_safe_over_gate_only": 0.1625940737037962
+      },
+      "G_loc_distribution": {
+        "0.0": 0.5168097418398553,
+        "0.6": 0.06567688499949666,
+        "1.0": 0.417513373160648
+      }
+    },
+    "CCRCC": {
+      "reproduced": {
+        "base": {
+          "AUROC": 0.8518629234761643,
+          "MannWhitney_p": 0.004304812347935252,
+          "N_pos": 4,
+          "N_total": 309437
+        },
+        "safe": {
+          "AUROC": 0.8789939987008496,
+          "MannWhitney_p": 0.0023292044653654533,
+          "N_pos": 4,
+          "N_total": 309437
+        },
+        "hybrid_safe": {
+          "AUROC": 0.8802067006427885,
+          "MannWhitney_p": 0.0022641290431729545,
+          "N_pos": 4,
+          "N_total": 309437
+        }
+      },
+      "published": {
+        "base": 0.8518629234761643,
+        "safe": 0.8789939987008496,
+        "hybrid_safe": 0.8802067006427885
+      },
+      "controls": {
+        "gate_only_G_loc": {
+          "AUROC": 0.6702743404872784,
+          "MannWhitney_p": 0.091860652330218,
+          "N_pos": 4,
+          "N_total": 309437
+        },
+        "gates_only_G_loc_x_G_stoich": {
+          "AUROC": 0.8474564768463609,
+          "MannWhitney_p": 0.004739497893953835,
+          "N_pos": 4,
+          "N_total": 309437
+        },
+        "ungated_weighted_sum": {
+          "AUROC": 0.4562837512482508,
+          "MannWhitney_p": 0.6190075935619456,
+          "N_pos": 4,
+          "N_total": 309437
+        },
+        "gain_of_safe_over_gate_only": 0.2087196582135712
+      },
+      "G_loc_distribution": {
+        "0.0": 0.5180149755846909,
+        "0.6": 0.06352181542608026,
+        "1.0": 0.41846320898922884
+      }
+    },
+    "PDAC": {
+      "reproduced": {
+        "base": {
+          "AUROC": 0.9850421384157637,
+          "MannWhitney_p": 0.03408773922230386,
+          "N_pos": 1,
+          "N_total": 333070
+        },
+        "safe": {
+          "AUROC": 0.9933197025241016,
+          "MannWhitney_p": 0.03180022557635471,
+          "N_pos": 1,
+          "N_total": 333070
+        },
+        "hybrid_safe": {
+          "AUROC": 0.9932446430019005,
+          "MannWhitney_p": 0.03182038388741927,
+          "N_pos": 1,
+          "N_total": 333070
+        }
+      },
+      "published": {
+        "base": 0.9850421384157637,
+        "safe": 0.9933197025241016,
+        "hybrid_safe": 0.9932446430019005
+      },
+      "controls": {
+        "gate_only_G_loc": {
+          "AUROC": 0.7967268043558542,
+          "MannWhitney_p": 0.12243781455354424,
+          "N_pos": 1,
+          "N_total": 333070
+        },
+        "gates_only_G_loc_x_G_stoich": {
+          "AUROC": 0.9466732118570025,
+          "MannWhitney_p": 0.046520433692007375,
+          "N_pos": 1,
+          "N_total": 333070
+        },
+        "ungated_weighted_sum": {
+          "AUROC": 0.751021560097157,
+          "MannWhitney_p": 0.19227144125480478,
+          "N_pos": 1,
+          "N_total": 333070
+        },
+        "gain_of_safe_over_gate_only": 0.19659289816824743
+      },
+      "G_loc_distribution": {
+        "0.0": 0.5328489506710301,
+        "0.6": 0.06060287627225508,
+        "1.0": 0.4065481730567148
+      }
+    },
+    "LUAD": {
+      "reproduced": {
+        "base": {
+          "AUROC": 0.9967384837667855,
+          "MannWhitney_p": 0.030947984978055527,
+          "N_pos": 1,
+          "N_total": 282385
+        },
+        "safe": {
+          "AUROC": 0.9988420023797383,
+          "MannWhitney_p": 0.030400039293707062,
+          "N_pos": 1,
+          "N_total": 282385
+        },
+        "hybrid_safe": {
+          "AUROC": 0.9980700039662305,
+          "MannWhitney_p": 0.030600196141207788,
+          "N_pos": 1,
+          "N_total": 282385
+        }
+      },
+      "published": {
+        "base": 0.9967384837667855,
+        "safe": 0.9988420023797383,
+        "hybrid_safe": 0.9980700039662305
+      },
+      "controls": {
+        "gate_only_G_loc": {
+          "AUROC": 0.7990201286191853,
+          "MannWhitney_p": 0.1210595098338626,
+          "N_pos": 1,
+          "N_total": 282385
+        },
+        "gates_only_G_loc_x_G_stoich": {
+          "AUROC": 0.9461283217179444,
+          "MannWhitney_p": 0.046789204366671895,
+          "N_pos": 1,
+          "N_total": 282385
+        },
+        "ungated_weighted_sum": {
+          "AUROC": 0.9622676922205223,
+          "MannWhitney_p": 0.0546518727246519,
+          "N_pos": 1,
+          "N_total": 282385
+        },
+        "gain_of_safe_over_gate_only": 0.19982187376055305
+      },
+      "G_loc_distribution": {
+        "0.0": 0.5320112612213822,
+        "0.6": 0.06602687819820457,
+        "1.0": 0.4019618605804133
+      }
+    }
+  },
+  "verdict_inputs": {
+    "mean_gain_over_gate_only": 0.18788792450941427,
+    "min_gain": 0.1625940737037962,
+    "max_gain": 0.2087196582135712
+  }
+}

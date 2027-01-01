@@ -23,15 +23,31 @@ End-to-end Google Colab pipeline and manuscript for systematic **Regulated Induc
 >    percentile. `AR–BRD4` — the pair closest to published RIPTAC work — is a
 >    miss.
 >
-> **The decisive control has not been run yet.** No ablation in V4 tested the
-> degenerate model `score = G_loc` alone. Since `G_loc` is a multiplicative
-> `{0, 0.6, 1}` indicator that zeroes most pairs, it may reproduce the headline
-> AUROC by itself — in which case the multi-omics scoring adds nothing over a
-> compartment filter and the honest result is a negative one. The control is now
-> implemented and needs one rerun over the raw data. See [`audit/README.md`](audit/README.md).
+> **The decisive control has now been run, and the model survives it.** V4
+> contained no ablation of the degenerate model `score = G_loc` alone, even
+> though that gate zeroes 49–53% of the pair universe.
+> `audit/run_gate_only_control.py` re-derived all 15 published AUROCs from the
+> raw data before reporting, then tested it: a bare compartment filter scores
+> **0.573–0.799**, the full model beats it by **+0.163 to +0.209 in 5/5
+> cohorts**. The headline result is **not** a compartment-filter artifact.
 >
-> Discovery output (the `NNMT`/`SFN`/`CBFB` nominations) is a **hypothesis list**,
-> not a validated ranking, until that rerun completes.
+> **But the credit belongs elsewhere than the paper puts it.** The two
+> multiplicative gates supply **85–92%** of the above-chance discrimination; the
+> three weighted multi-omics terms supply **8–15%**. The workhorse is
+> `G_stoich`, the absolute-abundance-ratio gate (**+0.135 to +0.177** over
+> `G_loc` alone), while tumour specificity (`w = 0.40`), essentiality (`0.30`)
+> and ligandability (`0.30`) together add **+0.025 to +0.053** — and near chance
+> on their own in UCEC (0.493) and CCRCC (0.456). This strengthens the
+> manuscript's "absolute stoichiometry is non-negotiable" finding and undercuts
+> the framing of a weighted three-term multi-omics score. See
+> [`audit/README.md`](audit/README.md).
+>
+> Discovery output (the `NNMT`/`SFN`/`CBFB` nominations) remains a **hypothesis
+> list**, not a validated ranking: nothing in the benchmark tests a *novel* pair.
+>
+> The Markdown manuscripts, `latex/main.tex` and the Overleaf zip carry these
+> corrections. **The PDFs do not** — see
+> [`submission/STALE_ARTIFACTS.md`](submission/STALE_ARTIFACTS.md).
 
 ## Repository Structure
 
@@ -46,6 +62,7 @@ riptac-discovery-pipeline/
 ├── requirements.txt                              # Pinned package versions for the V4 results
 ├── audit/
 │   ├── audit_claims.py                           # Stdlib-only re-derivation of every headline claim (runs in CI)
+│   ├── run_gate_only_control.py                  # Degenerate gate-only control; reproduces all 15 published AUROCs first
 │   └── README.md                                 # What the audit found and which numbers are withdrawn
 ├── scripts/
 │   ├── run_p2_upgrades.py                        # P2 unbiased Pharos (1.47M pairs), neg controls, permutation null & PDB/OT
@@ -59,13 +76,16 @@ riptac-discovery-pipeline/
 │   ├── Figure5_RIPTAC_P2_Unbiased_PRAD_Struct.{png,pdf}
 │   └── Figure6_RIPTAC_P3_Therapeutic_Window.{png,pdf}
 ├── submission/
+│   ├── STALE_ARTIFACTS.md                        # Which submission files carry V4 text and still need rebuilding
 │   ├── RIPTAC_LaTeX_Overleaf_Submission.zip      # Ready-to-upload Overleaf package (main.tex + references.bib + cover_letter.tex + 7 vector PDFs)
 │   ├── latex/                                    # Unpacked pure-ASCII LaTeX source & BibTeX (19 verified refs)
 │   ├── pdf/
 │   │   ├── RIPTAC_Manuscript_V4.pdf              # Publication-grade English PDF manuscript (7 embedded figs + Tables 1–10)
 │   │   └── RIPTAC_Manuscript_V4_ZH.pdf           # Publication-grade Chinese PDF manuscript (中文版 18 页高清排版)
 │   └── word/
-│       ├── RIPTAC_Manuscript_V4.docx             # Styled Word manuscript (7 embedded 300 DPI figs + Tables 1–10)
+│       ├── RIPTAC_Manuscript_V5.docx             # Current (V5 corrections); regenerated from Markdown, unstyled
+│       ├── RIPTAC_Manuscript_V5_ZH.docx          # Current Chinese version
+│       ├── RIPTAC_Manuscript_V4.docx             # Styled but STALE — carries the withdrawn claim
 │       └── Cover_Letter.docx                     # Editable Word cover letter template
 └── results/
     ├── Top100_RIPTAC_{BRCA,UCEC,CCRCC,PDAC,LUAD}.csv
@@ -78,7 +98,8 @@ riptac-discovery-pipeline/
     ├── P3_DLT13_toxicity_audit.csv
     ├── P3_therapeutic_window_model.csv
     ├── P3_CleanWindow_RRA_Top15.csv
-    └── riptac_p3_summary.json
+    ├── riptac_p3_summary.json
+    └── P2_gate_only_control.json                 # Gate-only / gates-only / no-gates controls (V5)
 ```
 
 ![Pan-Cancer Benchmark & Discovery](figures/Figure3_RIPTAC_PanCancer_Discovery.png)
@@ -105,6 +126,15 @@ python3 audit/audit_claims.py
 Standard library only — it re-derives each headline number from the committed
 files in `results/` and exits non-zero if a re-derivation disagrees. It runs in
 CI on every push. See [`audit/README.md`](audit/README.md) for what it found.
+
+The degenerate gate-only control needs the raw inputs and is run separately:
+
+```bash
+RIPTAC_WORK_DIR=/path/to/RIPTAC_Data python3 audit/run_gate_only_control.py
+```
+
+It re-derives all 15 published `base`/`safe`/`hybrid_safe` AUROCs before
+emitting any control, and refuses to report if they disagree.
 
 ## Quick Start (Google Colab)
 
